@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Enquire — Limbo Automotive</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.enquire-layout { display:grid; grid-template-columns:1fr 1.5fr; gap:4rem; align-items:start; }
+.info-panel { }
+.info-panel p { color:var(--muted); font-size:0.9rem; line-height:1.8; margin-bottom:2rem; }
+
+.contact-block { display:flex; flex-direction:column; gap:0; margin-bottom:2.5rem; }
+.contact-row {
+  display:flex; align-items:center; gap:1.25rem; padding:1.1rem 0;
+  border-top:1px solid var(--border); text-decoration:none;
+  transition:border-color 0.2s;
+}
+.contact-row:last-child { border-bottom:1px solid var(--border); }
+.contact-row:hover { border-color:var(--border-hover); }
+.contact-icon {
+  width:44px; height:44px; background:var(--gold-dim);
+  border:1px solid rgba(201,168,76,0.25); border-radius:4px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.15rem; flex-shrink:0;
+}
+.contact-label { font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); margin-bottom:0.15rem; }
+.contact-value { font-size:0.9rem; color:var(--text); font-weight:500; }
+.contact-action { margin-left:auto; }
+.contact-action a { font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); text-decoration:none; }
+
+.hours-table { width:100%; background:var(--card); border:1px solid var(--border); border-radius:4px; border-collapse:collapse; overflow:hidden; margin-bottom:2rem; }
+.hours-table tr { border-bottom:1px solid var(--border); }
+.hours-table tr:last-child { border-bottom:none; }
+.hours-table td { padding:0.65rem 1rem; font-size:0.83rem; }
+.hours-table td:first-child { color:var(--muted); }
+.hours-table td:last-child { color:var(--text); font-weight:500; text-align:right; }
+.hours-table .today { background:var(--gold-dim2); }
+.hours-table .today td:last-child { color:var(--gold); }
+
+/* FORM PANEL */
+.form-panel { background:var(--card); border:1px solid var(--border); border-radius:4px; padding:2.5rem; }
+.form-section-title { font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:0.08em; color:var(--gold); margin-bottom:1.25rem; margin-top:1.75rem; padding-top:1.25rem; border-top:1px solid var(--border); }
+.form-section-title:first-of-type { margin-top:0; padding-top:0; border-top:none; }
+.char-count { float:right; font-size:0.7rem; color:var(--subtle); font-weight:400; }
+.checkbox-group { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; }
+.checkbox-item { display:flex; align-items:center; gap:0.6rem; cursor:pointer; }
+.checkbox-item input[type="checkbox"] { width:16px; height:16px; accent-color:var(--gold); flex-shrink:0; cursor:pointer; }
+.checkbox-item span { font-size:0.83rem; color:var(--muted); }
+
+.rating-group { display:flex; gap:0.5rem; }
+.rating-btn { width:38px; height:38px; border:1px solid var(--border-hover); background:transparent; color:var(--muted); border-radius:2px; font-size:0.85rem; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.15s; }
+.rating-btn:hover,.rating-btn.sel { background:var(--gold); border-color:var(--gold); color:var(--black); font-weight:700; }
+
+.success-panel { display:none; background:rgba(92,184,92,0.08); border:1px solid rgba(92,184,92,0.25); border-radius:4px; padding:2rem; text-align:center; margin-top:1rem; }
+.success-panel h3 { font-family:'Bebas Neue',sans-serif; font-size:1.8rem; color:#5cb85c; margin-bottom:0.5rem; letter-spacing:0.06em; }
+.success-panel p { font-size:0.88rem; color:var(--muted); }
+
+/* MAP PLACEHOLDER */
+.map-placeholder {
+  background:var(--card); border:1px solid var(--border); border-radius:4px;
+  height:220px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:0.75rem;
+  margin-bottom:2rem; overflow:hidden; position:relative;
+}
+.map-grid-bg {
+  position:absolute; inset:0;
+  background-image:linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size:30px 30px;
+}
+.map-pin { font-size:2.5rem; position:relative; z-index:1; }
+.map-label { font-size:0.8rem; color:var(--muted); position:relative; z-index:1; text-align:center; padding:0 1rem; }
+.map-btn { position:relative; z-index:1; }
+
+@media(max-width:1024px){ .enquire-layout{grid-template-columns:1fr; gap:3rem;} }
+@media(max-width:640px){ .checkbox-group{grid-template-columns:1fr;} }
+</style>
+<link rel="stylesheet" href="css/shared.css">
+</head>
+<body>
+<nav id="main-nav"></nav>
+<div class="mobile-nav" id="mobile-nav"></div>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Enquire</div>
+    <div class="section-tag">Get in Touch</div>
+    <h1 class="page-title">LET'S<em>TALK.</em></h1>
+    <div class="gold-line"></div>
+    <p class="page-sub">Have a question about a service, need a quote, or just want to chat about your build? Drop us a message and we'll respond within a few hours.</p>
+  </div>
+</div>
+
+<div class="page-content">
+  <div class="enquire-layout">
+
+    <!-- INFO -->
+    <div class="info-panel reveal">
+      <p>We're a hands-on workshop — no call centres, no automated replies. When you reach out, you're talking directly to the team who'll be working on your vehicle.</p>
+
+      <div class="contact-block">
+        <div class="contact-row">
+          <div class="contact-icon">📞</div>
+          <div><div class="contact-label">Phone & WhatsApp</div><div class="contact-value">+91 8590969243</div></div>
+          <div class="contact-action"><a href="tel:+918590969243">Call Now →</a></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">✉️</div>
+          <div><div class="contact-label">Email</div><div class="contact-value">kannanpsreedharan18@gmail.com</div></div>
+          <div class="contact-action"><a href="mailto:kannanpsreedharan18@gmail.com">Send →</a></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div><div class="contact-label">Workshop Address</div><div class="contact-value">Hennur-Bagalur Road,Bengaluru — 562149</div></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📸</div>
+          <div><div class="contact-label">Instagram</div><div class="contact-value">@limboautomotive</div></div>
+          <div class="contact-action"><a href="#">Follow →</a></div>
+        </div>
+      </div>
+
+      <!-- HOURS -->
+      <div class="section-tag" style="margin-bottom:1rem;">Workshop Hours</div>
+      <table class="hours-table">
+        <tr><td>Monday – Friday</td><td>9:00 AM – 7:00 PM</td></tr>
+        <tr><td>Saturday</td><td>9:00 AM – 5:00 PM</td></tr>
+        <tr><td>Sunday</td><td style="color:var(--subtle);">Closed</td></tr>
+      </table>
+
+      <!-- MAP -->
+      <div class="section-tag" style="margin-bottom:1rem;">Find Us</div>
+      <div class="map-placeholder">
+        <div class="map-grid-bg"></div>
+        <div class="map-pin">📍</div>
+        <div class="map-label">Hennur-Bagalur Road<br>Bengaluru — 562149</div>
+        <a href="https://maps.app.goo.gl/hWZXvBpBs6NDrTETA" target="_blank" class="btn-ghost map-btn">Open in Maps →</a>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.25rem;">
+        <div style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;">Response Time</div>
+        <p style="font-size:0.83rem;color:var(--muted);line-height:1.65;">We typically respond to all enquiries within <strong style="color:var(--text);">2–4 hours</strong> during workshop hours. For urgent queries, WhatsApp is fastest. For bookings, use our <a href="book.html" style="color:var(--gold);text-decoration:none;">Book Now</a> page.</p>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-panel reveal">
+      <div class="form-section-title">Your Details</div>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="e_name" placeholder="Arjun Sharma"/></div>
+        <div class="form-group"><label>Phone / WhatsApp *</label><input type="tel" id="e_phone" placeholder="+91 98xxx xxxxx"/></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" id="e_email" placeholder="arjun@email.com"/></div>
+
+      <div class="form-section-title">Your Vehicle</div>
+      <div class="form-row">
+        <div class="form-group"><label>Make</label><input type="text" id="e_make" placeholder="Maruti, Honda, RE..."/></div>
+        <div class="form-group"><label>Model & Year</label><input type="text" id="e_model" placeholder="Swift 2022, Civic 2019..."/></div>
+      </div>
+      <div class="form-group">
+        <label>Vehicle Type</label>
+        <select id="e_vtype">
+          <option value="">— Select —</option>
+          <option>Hatchback</option>
+          <option>Sedan</option>
+          <option>SUV / MUV</option>
+          <option>Luxury / Sports Car</option>
+          <option>Motorcycle / Bike</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-section-title">Your Enquiry</div>
+      <div class="form-group">
+        <label>Services You're Interested In</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" value="paint"/><span>Custom Painting</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="wrap"/><span>Vinyl Wrapping</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="accessories"/><span>Accessories & Mods</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="tyre"/><span>Tyre Upsizing</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="detailing"/><span>Detailing</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="bike"/><span>Bike Customization</span></label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Budget Range</label>
+        <select id="e_budget">
+          <option value="">— Select —</option>
+          <option>Under ₹10,000</option>
+          <option>₹10,000 – ₹30,000</option>
+          <option>₹30,000 – ₹75,000</option>
+          <option>₹75,000 – ₹1,50,000</option>
+          <option>₹1,50,000+</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message / Vision Description <span class="char-count"><span id="charCount">0</span> / 500</span></label>
+        <textarea id="e_msg" maxlength="500" placeholder="Describe what you have in mind — colour references, inspiration photos, specific requirements, timeline..." oninput="updateChar(this)"></textarea>
+      </div>
+      <div class="form-group">
+        <label>How did you hear about us?</label>
+        <select id="e_source">
+          <option value="">— Select —</option>
+          <option>Instagram</option>
+          <option>Google Search</option>
+          <option>Word of Mouth / Referral</option>
+          <option>YouTube</option>
+          <option>Walked Past the Workshop</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <button class="btn-primary" style="width:100%;margin-top:0.5rem;" onclick="submitEnquiry()">Send Enquiry →</button>
+
+      <div class="success-panel" id="successPanel">
+        <h3>ENQUIRY SENT!</h3>
+        <p>Thanks for reaching out. Our team will get back to you within 2–4 hours during workshop hours. For urgent queries, WhatsApp us at +91 98440 77622.</p>
+        <div style="margin-top:1.25rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="gallery.html" class="btn-ghost">View Gallery</a>
+          <a href="book.html" class="btn-ghost">Book a Service</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer id="main-footer"></footer>
+<script src="shared.js"></script>
+<script>
+function updateChar(el) {
+  document.getElementById('charCount').textContent = el.value.length;
+}
+function submitEnquiry() {
+  const name = document.getElementById('e_name').value.trim();
+  const phone = document.getElementById('e_phone').value.trim();
+  const vehicle = document.getElementById('e_make').value.trim() + " " + document.getElementById('e_model').value.trim();
+  const message = document.getElementById('e_msg').value.trim();
+
+  if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+
+  // --- ADD THE WHATSAPP LOGIC HERE ---
+  const whatsappMsg = `Hi Limbo Auto, I am ${name}. I have an enquiry regarding my ${vehicle}. Message: ${message}`;
+  window.open(`https://wa.me/918590969243?text=${encodeURIComponent(whatsappMsg)}`, '_blank');
+  // ------------------------------------
+
+  document.getElementById('successPanel').style.display = 'block';
+  document.querySelector('.form-panel').scrollIntoView({ behavior: 'smooth', block: 'end' });
+  showToast('✓ Enquiry sent! Opening WhatsApp...');
+}
+</script>
+<script src="js/shared.js"></script>
+</body>
+</html>

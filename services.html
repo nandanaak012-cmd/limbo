@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Services — Limbo Automotive</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1px; background: var(--border); margin-bottom: 5rem; }
+.service-card {
+  background: var(--card); padding: 2.5rem; position: relative; overflow: hidden;
+  transition: background 0.25s;
+}
+.service-card::before { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--gold); transition:width 0.4s cubic-bezier(0.25,1,0.5,1); }
+.service-card:hover { background: #1b1b1b; }
+.service-card:hover::before { width:100%; }
+.svc-badge { position:absolute; top:1.5rem; right:1.5rem; }
+.svc-icon { width:54px; height:54px; background:var(--gold-dim); border:1px solid rgba(201,168,76,0.25); border-radius:4px; display:flex; align-items:center; justify-content:center; margin-bottom:1.75rem; font-size:1.6rem; }
+.svc-name { font-family:'Bebas Neue',sans-serif; font-size:1.75rem; letter-spacing:0.06em; color:var(--text); margin-bottom:0.75rem; }
+.svc-desc { font-size:0.88rem; color:var(--muted); line-height:1.75; margin-bottom:1.5rem; }
+.svc-features { list-style:none; }
+.svc-features li { font-size:0.82rem; color:var(--muted); padding:0.4rem 0; border-top:1px solid var(--border); display:flex; align-items:center; gap:0.7rem; }
+.svc-features li::before { content:'→'; color:var(--gold); font-size:0.7rem; flex-shrink:0; }
+.svc-price { margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+.price-from { font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--subtle); }
+.price-val { font-family:'Space Mono',monospace; font-size:1.1rem; font-weight:700; color:var(--gold); }
+
+/* PROCESS */
+.process-section { padding: 5rem 0; border-top: 1px solid var(--border); }
+.process-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 3rem; position: relative; }
+.process-steps::before { content:''; position:absolute; top:28px; left:10%; right:10%; height:1px; background:var(--border); z-index:0; }
+.process-step { text-align:center; padding:0 1rem; position:relative; z-index:1; }
+.step-circle {
+  width:56px; height:56px; border-radius:50%;
+  background:var(--card); border:1px solid var(--border-hover);
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 1.25rem; font-family:'Bebas Neue',sans-serif;
+  font-size:1.3rem; color:var(--gold); transition:all 0.25s;
+}
+.process-step:hover .step-circle { background:var(--gold-dim); border-color:var(--gold); }
+.step-title { font-size:0.82rem; font-weight:700; letter-spacing:0.06em; margin-bottom:0.3rem; }
+.step-desc { font-size:0.73rem; color:var(--muted); line-height:1.5; }
+
+/* FAQ */
+.faq-section { padding: 5rem 0; border-top: 1px solid var(--border); }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; }
+.faq-item {
+  background:var(--card); border:1px solid var(--border); border-radius:4px;
+  padding:1.5rem; cursor:pointer; transition:border-color 0.2s;
+}
+.faq-item:hover { border-color:var(--border-hover); }
+.faq-q { font-size:0.9rem; font-weight:600; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.faq-q span { color:var(--gold); font-size:1rem; flex-shrink:0; transition:transform 0.25s; }
+.faq-a { font-size:0.83rem; color:var(--muted); line-height:1.7; margin-top:0.85rem; display:none; }
+.faq-item.open .faq-a { display:block; }
+.faq-item.open .faq-q span { transform:rotate(45deg); }
+
+@media(max-width:1024px){ .process-steps{grid-template-columns:1fr 1fr;gap:2rem;} .process-steps::before{display:none;} .faq-grid{grid-template-columns:1fr;} }
+@media(max-width:640px){ .services-grid{grid-template-columns:1fr;} }
+</style>
+<link rel="stylesheet" href="css/shared.css">
+</head>
+<body>
+<nav id="main-nav"></nav>
+<div class="mobile-nav" id="mobile-nav"></div>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Services</div>
+    <div class="section-tag">What We Offer</div>
+    <h1 class="page-title">OUR<em>SERVICES</em></h1>
+    <div class="gold-line"></div>
+    <p class="page-sub">From full custom paint builds to precision tyre fitment — six premium services for cars and bikes, delivered with obsessive attention to detail.</p>
+  </div>
+</div>
+
+<div class="page-content">
+
+  <div class="services-grid reveal">
+
+    <div class="service-card">
+      <div class="svc-badge"><span class="badge">Most Popular</span></div>
+      <div class="svc-icon">🎨</div>
+      <div class="svc-name">Custom Painting</div>
+      <p class="svc-desc">Full respray, partial paint correction, candy coats, chrome delete, two-tone finishes — transformations that turn heads and hold up for years.</p>
+      <ul class="svc-features">
+        <li>Full body respray (matte / satin / gloss)</li>
+        <li>Candy & metallic flake finishes</li>
+        <li>Chrome delete & full blackout packages</li>
+        <li>Two-tone & contrast roof painting</li>
+        <li>Ceramic paint protection coating</li>
+        <li>Bumper & trim colour matching</li>
+      </ul>
+      <div class="svc-price"><span class="price-from">Starting from</span><span class="price-val">₹18,000</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="svc-icon">🔵</div>
+      <div class="svc-name">Vinyl Wrapping</div>
+      <p class="svc-desc">Full and partial vinyl wraps in hundreds of finishes — from PPF clear bra to full-colour transformation wraps using 3M and Avery Dennison films.</p>
+      <ul class="svc-features">
+        <li>Full vehicle wraps (3M / Avery premium)</li>
+        <li>PPF clear bra paint protection film</li>
+        <li>Colour change & satin/matte wraps</li>
+        <li>Racing stripes, decals & graphics</li>
+        <li>Headlight & taillight tint film</li>
+        <li>Roof & mirror cap wraps</li>
+      </ul>
+      <div class="svc-price"><span class="price-from">Starting from</span><span class="price-val">₹12,000</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="svc-icon">⚙️</div>
+      <div class="svc-name">Accessories & Mods</div>
+      <p class="svc-desc">Professional installation of body kits, lighting upgrades, interior trims, spoilers, and all performance aesthetic upgrades for your vehicle.</p>
+      <ul class="svc-features">
+        <li>Body kit & bumper installation</li>
+        <li>LED / DRL / ambient lighting upgrades</li>
+        <li>Interior wrap, alcantara & carbon trim</li>
+        <li>Spoiler, lip kit & diffuser fitment</li>
+        <li>Aftermarket alloy wheel installation</li>
+        <li>Dash cam & reverse camera fitting</li>
+      </ul>
+      <div class="svc-price"><span class="price-from">Starting from</span><span class="price-val">₹3,500</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="svc-badge"><span class="badge">Cars & Bikes</span></div>
+      <div class="svc-icon">🔧</div>
+      <div class="svc-name">Tyre Scaling & Upsizing</div>
+      <p class="svc-desc">Expert tyre upsizing with load rating and speedometer deviation checks — no rubbing, no compromise, just the right grip and the right stance.</p>
+      <ul class="svc-features">
+        <li>Tyre size consultation & compatibility check</li>
+        <li>Low-profile & performance tyre fitment</li>
+        <li>Motorcycle / bike tyre upsizing</li>
+        <li>Wheel spacer installation & alignment</li>
+        <li>TPMS (tyre pressure monitoring) setup</li>
+        <li>Nitrogen inflation available</li>
+      </ul>
+      <div class="svc-price"><span class="price-from">Starting from</span><span class="price-val">₹800/tyre</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="svc-icon">✨</div>
+      <div class="svc-name">Detailing & Restoration</div>
+      <p class="svc-desc">Multi-stage paint correction, swirl removal, deep interior detailing, and engine bay dressing for concours-level results on any vehicle.</p>
+      <ul class="svc-features">
+        <li>Multi-stage machine paint correction</li>
+        <li>Swirl mark & deep scratch removal</li>
+        <li>Deep interior steam clean & extraction</li>
+        <li>Engine bay clean & dressing</li>
+        <li>Headlight lens restoration</li>
+        <li>Ceramic coating application</li>
+      </ul>
+      <div class="svc-price"><span class="price-from">Starting from</span><span class="price-val">₹4,500</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="svc-icon">🏍️</div>
+      <div class="svc-name">Bike Customization</div>
+      <p class="svc-desc">Full custom motorcycle builds, cafe racer and scrambler conversions, tank painting, and performance tyre fitment for discerning two-wheeler owners.</p>
+      <ul class="svc-features">
+        <li>Cafe racer / scrambler conversions</li>
+        <li>Custom tank & fairing paint & wrap</li>
+        <li>Aftermarket exhaust fitment</li>
+        <li>Lowering links & suspension setup</li>
+        <li>Custom seat foam & upholstery</li>
+        <li>Handlebar & clip-on upgrades</li>
+      </ul>
+      <div class="svc-price"><span class="price-from">Starting from</span><span class="price-val">₹6,000</span></div>
+    </div>
+
+  </div>
+
+  <!-- PROCESS -->
+  <div class="process-section reveal">
+    <div class="section-tag">How It Works</div>
+    <h2 class="sec-title">OUR PROCESS</h2>
+    <div class="gold-line"></div>
+    <div class="process-steps">
+      <div class="process-step"><div class="step-circle">01</div><div class="step-title">Enquiry</div><div class="step-desc">Book online or call — we collect your requirements and vehicle details.</div></div>
+      <div class="process-step"><div class="step-circle">02</div><div class="step-title">Inspection</div><div class="step-desc">Vehicle arrives. We document its condition with photos before any work.</div></div>
+      <div class="process-step"><div class="step-circle">03</div><div class="step-title">Quote</div><div class="step-desc">Detailed written quote with timeline provided. No hidden charges.</div></div>
+      <div class="process-step"><div class="step-circle">04</div><div class="step-title">Build</div><div class="step-desc">Work begins. Updates shared at key milestones via WhatsApp.</div></div>
+      <div class="process-step"><div class="step-circle">05</div><div class="step-title">Handover</div><div class="step-desc">Final QC check, warranty paperwork, and vehicle delivery.</div></div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section reveal">
+    <div class="section-tag">Common Questions</div>
+    <h2 class="sec-title">FAQ</h2>
+    <div class="gold-line"></div>
+    <div class="faq-grid" id="faqGrid">
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">How long does a full paint job take? <span>+</span></div><div class="faq-a">A full body respray typically takes 5–10 working days depending on the vehicle size, prep required, and number of coats. We'll give you a precise timeline at the inspection stage.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Do you offer pickup and drop for the vehicle? <span>+</span></div><div class="faq-a">Yes, we offer doorstep pickup and delivery within Bengaluru for an additional charge. Contact us to arrange this when booking.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">What warranty do you provide on paint work? <span>+</span></div><div class="faq-a">All paint and ceramic coating work carries a minimum 1-year warranty against peeling, bubbling, and colour fade under normal usage conditions.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Can tyre upsizing void my vehicle warranty? <span>+</span></div><div class="faq-a">In most cases, tyre upsizing within accepted size ranges does not void manufacturer warranties. We'll advise you on safe upsizing limits specific to your vehicle.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Do you work on luxury and high-end vehicles? <span>+</span></div><div class="faq-a">Yes — we regularly handle BMW, Mercedes, Porsche, and other premium vehicles. Our team is trained to work on exotic materials and finishes with appropriate care.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">How do I get a price estimate? <span>+</span></div><div class="faq-a">Use our enquiry form or call us directly. Share your vehicle details and required service and we'll send a ballpark estimate within a few hours, with a precise quote after inspection.</div></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding-top:3rem;border-top:1px solid var(--border);margin-top:1rem;" class="reveal">
+    <p style="color:var(--muted);font-size:0.95rem;margin-bottom:1.5rem;">Ready to get started? Book your slot or send us an enquiry.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="book.html" class="btn-primary">Book a Service</a>
+      <a href="enquire.html" class="btn-outline">Send an Enquiry</a>
+      <a href="tyre-calc.html" class="btn-ghost">Try Tyre Calculator</a>
+    </div>
+  </div>
+
+</div>
+
+<footer id="main-footer"></footer>
+<script src="shared.js"></script>
+<script>
+function toggleFaq(el) {
+  const allItems = document.querySelectorAll('.faq-item');
+  allItems.forEach(i => { if (i !== el) i.classList.remove('open'); });
+  el.classList.toggle('open');
+}
+</script>
+<script src="js/shared.js"></script>
+</body>
+</html>

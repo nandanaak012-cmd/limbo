@@ -1,0 +1,121 @@
+// shared.js — Nav, Footer, Scroll reveal, Mobile nav
+(function () {
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+
+  const navLinks = [
+    { href: 'index.html',    label: 'Home' },
+    { href: 'services.html', label: 'Services' },
+    { href: 'gallery.html',  label: 'Gallery' },
+    { href: 'tyre-calc.html', label: 'Tyre Calc' },
+    { href: 'enquire.html',  label: 'Enquire' },
+    { href: 'book.html',     label: 'Book Now', cta: true },
+  ];
+
+  function buildNav() {
+    const nav = document.getElementById('main-nav');
+    if (!nav) return;
+    nav.innerHTML = `
+      <a href="index.html" class="nav-logo">LIMBO<span>AUTO</span></a>
+      <ul class="nav-links" id="navLinks">
+        ${navLinks.map(l => `
+          <li><a href="${l.href}"
+            class="${l.cta ? 'nav-cta' : ''}${currentPage === l.href ? ' active-link' : ''}"
+          >${l.label}</a></li>
+        `).join('')}
+      </ul>
+      <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    `;
+  }
+
+  function buildMobileNav() {
+    const el = document.getElementById('mobile-nav');
+    if (!el) return;
+    el.innerHTML = `
+      <button class="close-btn" onclick="toggleMobileNav()">✕</button>
+      ${navLinks.map(l => `<a href="${l.href}" onclick="toggleMobileNav()">${l.label}</a>`).join('')}
+    `;
+  }
+
+  function buildFooter() {
+    const el = document.getElementById('main-footer');
+    if (!el) return;
+    el.innerHTML = `
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">LIMBO<span>AUTO</span></a>
+          <p>Premium automotive customization in Bengaluru. Crafting automotive artistry since 2012 — one paint job, one wrap, one tyre at a time.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Custom Painting</a></li>
+            <li><a href="services.html">Vinyl Wrapping</a></li>
+            <li><a href="services.html">Accessories</a></li>
+            <li><a href="services.html">Tyre Upsizing</a></li>
+            <li><a href="services.html">Detailing</a></li>
+            <li><a href="services.html">Bike Customization</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="gallery.html">Portfolio</a></li>
+            <li><a href="tyre-calc.html">Tyre Calculator</a></li>
+            <li><a href="book.html">Book a Service</a></li>
+            <li><a href="enquire.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">YouTube</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">WhatsApp Channel</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 Limbo Automotive. All rights reserved.</span>
+        <span>42, Auto Complex, Hosur Road, Bengaluru — 560068</span>
+      </div>
+    `;
+  }
+
+  window.toggleMobileNav = function () {
+    document.getElementById('mobile-nav').classList.toggle('open');
+  };
+
+  function initReveal() {
+    const els = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    els.forEach(el => obs.observe(el));
+  }
+
+  function initNavScroll() {
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('main-nav');
+      if (nav) nav.style.boxShadow = scrollY > 40 ? '0 4px 40px rgba(0,0,0,0.5)' : 'none';
+    });
+  }
+
+  window.showToast = function (msg) {
+    let t = document.getElementById('toast');
+    if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg || '✓ Done!';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    buildNav();
+    buildMobileNav();
+    buildFooter();
+    initReveal();
+    initNavScroll();
+  });
+})();

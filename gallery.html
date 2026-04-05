@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gallery — Limbo Automotive</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.filter-bar { display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+.filter-btn { background:transparent; border:1px solid var(--border-hover); color:var(--muted); padding:0.5rem 1.3rem; border-radius:2px; font-size:0.73rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; transition:all 0.2s; font-family:'DM Sans',sans-serif; }
+.filter-btn:hover,.filter-btn.active { background:var(--gold); border-color:var(--gold); color:var(--black); }
+
+/* MASONRY */
+.gallery-masonry { columns: 3; column-gap: 3px; }
+.gallery-item { break-inside:avoid; margin-bottom:3px; overflow:hidden; border-radius:2px; position:relative; cursor:pointer; display:block; }
+.gallery-item:nth-child(5n+1) { height: 320px; }
+.gallery-item:nth-child(5n+2) { height: 220px; }
+.gallery-item:nth-child(5n+3) { height: 280px; }
+.gallery-item:nth-child(5n+4) { height: 240px; }
+.gallery-item:nth-child(5n+5) { height: 300px; }
+.gallery-placeholder {
+  width:100%; height:100%; position:relative;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  transition:transform 0.4s ease;
+}
+.gallery-item:hover .gallery-placeholder { transform:scale(1.04); }
+.gallery-overlay {
+  position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+  opacity:0; transition:opacity 0.3s; display:flex; flex-direction:column; justify-content:flex-end; padding:1.25rem;
+}
+.gallery-item:hover .gallery-overlay { opacity:1; }
+.g-cat { font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); margin-bottom:0.25rem; }
+.g-label { font-family:'Bebas Neue',sans-serif; font-size:1.15rem; letter-spacing:0.07em; color:var(--text); line-height:1.1; }
+.g-thumb-icon { opacity:0.1; margin-bottom:0.5rem; }
+.g-thumb-label { font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; opacity:0.3; }
+
+/* LIGHTBOX */
+.lightbox { position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:500; display:none; align-items:center; justify-content:center; flex-direction:column; }
+.lightbox.open { display:flex; }
+.lb-close { position:absolute; top:1.5rem; right:2rem; font-size:2.5rem; color:var(--text); cursor:pointer; font-weight:300; background:none; border:none; opacity:0.7; transition:opacity 0.2s; }
+.lb-close:hover { opacity:1; }
+.lb-content { text-align:center; padding:2rem; max-width:600px; }
+.lb-visual { width:340px; height:260px; border-radius:4px; margin:0 auto 1.5rem; display:flex; align-items:center; justify-content:center; }
+.lb-title { font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:0.08em; color:var(--text); margin-bottom:0.5rem; }
+.lb-cat { font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); }
+.lb-nav { display:flex; gap:1rem; justify-content:center; margin-top:1.5rem; }
+
+/* STATS BAR */
+.stats-bar { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); margin-bottom:3rem; }
+.stats-bar-item { background:var(--card); padding:1.5rem; text-align:center; }
+.sb-num { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; color:var(--gold); line-height:1; }
+.sb-label { font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-top:0.25rem; }
+
+@media(max-width:768px){ .gallery-masonry{columns:2;} }
+@media(max-width:480px){ .gallery-masonry{columns:1;} .gallery-item{height:240px !important;} }
+</style>
+<link rel="stylesheet" href="css/shared.css">
+</head>
+<body>
+<nav id="main-nav"></nav>
+<div class="mobile-nav" id="mobile-nav"></div>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Gallery</div>
+    <div class="section-tag">Our Portfolio</div>
+    <h1 class="page-title">WORK THAT<em>SPEAKS.</em></h1>
+    <div class="gold-line"></div>
+    <p class="page-sub">Browse our portfolio of custom builds, paint jobs, wraps, accessories, and bike customizations from our Bengaluru workshop.</p>
+  </div>
+</div>
+
+<div class="page-content">
+
+  <div class="stats-bar reveal">
+    <div class="stats-bar-item"><div class="sb-num">480+</div><div class="sb-label">Paint Projects</div></div>
+    <div class="stats-bar-item"><div class="sb-num">620+</div><div class="sb-label">Wraps Completed</div></div>
+    <div class="stats-bar-item"><div class="sb-num">380+</div><div class="sb-label">Bike Builds</div></div>
+    <div class="stats-bar-item"><div class="sb-num">1100+</div><div class="sb-label">Tyre Fitments</div></div>
+  </div>
+
+  <div class="filter-bar reveal">
+    <button class="filter-btn active" onclick="filterGallery('all',this)">All Work</button>
+    <button class="filter-btn" onclick="filterGallery('paint',this)">Custom Paint</button>
+    <button class="filter-btn" onclick="filterGallery('wrap',this)">Vinyl Wraps</button>
+    <button class="filter-btn" onclick="filterGallery('accessories',this)">Accessories</button>
+    <button class="filter-btn" onclick="filterGallery('bikes',this)">Bike Builds</button>
+    <button class="filter-btn" onclick="filterGallery('detailing',this)">Detailing</button>
+  </div>
+
+  <div class="gallery-masonry reveal" id="galleryGrid"></div>
+
+  <div style="text-align:center;padding-top:3rem;border-top:1px solid var(--border);margin-top:3rem;" class="reveal">
+    <p style="color:var(--muted);margin-bottom:1.5rem;">Like what you see? Let's build your dream machine.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="book.html" class="btn-primary">Book a Service</a>
+      <a href="enquire.html" class="btn-outline">Get a Quote</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <div class="lb-content">
+    <div class="lb-visual" id="lbVisual"></div>
+    <div class="lb-cat" id="lbCat"></div>
+    <div class="lb-title" id="lbTitle"></div>
+    <div class="lb-nav">
+      <button class="btn-ghost" onclick="navLightbox(-1)">← Prev</button>
+      <button class="btn-ghost" onclick="navLightbox(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<footer id="main-footer"></footer>
+<script src="shared.js"></script>
+<script>
+const galleryData = [
+  { label:'Matte Black Full Respray', cat:'paint', gradient:'linear-gradient(135deg,#1a1a1a,#2d2d2d,#111)', accent:'#C9A84C', icon:'🚗' },
+  { label:'Candy Red BMW Wrap', cat:'wrap', gradient:'linear-gradient(135deg,#5a0a0a,#9B1B1B,#4a0808)', accent:'#ff6b6b', icon:'🔵' },
+  { label:'Body Kit — XUV700', cat:'accessories', gradient:'linear-gradient(135deg,#0d1b2a,#1b3a5c,#0a1520)', accent:'#4a9eda', icon:'⚙️' },
+  { label:'Cafe Racer Bullet Build', cat:'bikes', gradient:'linear-gradient(135deg,#1a0d00,#3d2200,#1a0d00)', accent:'#C9A84C', icon:'🏍️' },
+  { label:'Satin Gold Wrap — Nexon', cat:'wrap', gradient:'linear-gradient(135deg,#2a1f00,#5c4400,#3a2c00)', accent:'#E8C97A', icon:'🔵' },
+  { label:'Ceramic Coat — Creta', cat:'detailing', gradient:'linear-gradient(135deg,#0a0e1a,#1a2540,#080c18)', accent:'#8ab4ff', icon:'✨' },
+  { label:'Ducati Custom Livery', cat:'bikes', gradient:'linear-gradient(135deg,#1a0000,#3d0000,#1a0000)', accent:'#ff4040', icon:'🏍️' },
+  { label:'Alloy Upgrade — Civic', cat:'accessories', gradient:'linear-gradient(135deg,#0d0d0d,#1f1f1f,#0a0a0a)', accent:'#C9A84C', icon:'⚙️' },
+  { label:'Midnight Blue Respray', cat:'paint', gradient:'linear-gradient(135deg,#000d1a,#001f40,#000d1a)', accent:'#4ab4ff', icon:'🎨' },
+  { label:'Chrome Delete — Fortuner', cat:'wrap', gradient:'linear-gradient(135deg,#111,#222,#111)', accent:'#aaa', icon:'🔵' },
+  { label:'LED DRL Upgrade — Thar', cat:'accessories', gradient:'linear-gradient(135deg,#1a1200,#382800,#1a1200)', accent:'#ffcc44', icon:'⚙️' },
+  { label:'Scrambler Build — KTM', cat:'bikes', gradient:'linear-gradient(135deg,#1a0800,#3d1500,#1a0800)', accent:'#ff6600', icon:'🏍️' },
+  { label:'Two-Tone Sunroof Paint', cat:'paint', gradient:'linear-gradient(135deg,#0a0a14,#14141e,#0a0a14)', accent:'#a070ff', icon:'🎨' },
+  { label:'Deep Interior Detail', cat:'detailing', gradient:'linear-gradient(135deg,#0d0d0d,#1c1c1c,#0a0a0a)', accent:'#5cb85c', icon:'✨' },
+  { label:'PPF Clear Bra — BMW', cat:'wrap', gradient:'linear-gradient(135deg,#0a0f1a,#1a2030,#0a0f1a)', accent:'#88aacc', icon:'🔵' },
+  { label:'Cafe Racer — Jawa 300', cat:'bikes', gradient:'linear-gradient(135deg,#14100a,#2d231a,#14100a)', accent:'#cc9944', icon:'🏍️' },
+];
+
+let currentIndex = 0;
+let filtered = [...galleryData];
+
+function buildGallery(data) {
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = '';
+  filtered = data;
+  data.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'gallery-item';
+    div.onclick = () => openLightbox(i);
+    div.innerHTML = `
+      <div class="gallery-placeholder" style="background:${item.gradient};">
+        <div class="g-thumb-icon" style="font-size:2.5rem;">${item.icon}</div>
+        <div class="g-thumb-label" style="color:${item.accent};">${item.cat}</div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="g-cat">${item.cat}</div>
+        <div class="g-label">${item.label}</div>
+      </div>`;
+    grid.appendChild(div);
+  });
+}
+
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const data = cat === 'all' ? galleryData : galleryData.filter(g => g.cat === cat);
+  buildGallery(data);
+}
+
+function openLightbox(i) {
+  currentIndex = i;
+  const item = filtered[i];
+  document.getElementById('lbVisual').style.background = item.gradient;
+  document.getElementById('lbVisual').innerHTML = `<span style="font-size:4rem;opacity:0.5;">${item.icon}</span>`;
+  document.getElementById('lbCat').textContent = item.cat.toUpperCase();
+  document.getElementById('lbTitle').textContent = item.label;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function navLightbox(dir) {
+  currentIndex = (currentIndex + dir + filtered.length) % filtered.length;
+  openLightbox(currentIndex);
+}
+
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowRight') navLightbox(1);
+  if (e.key === 'ArrowLeft') navLightbox(-1);
+});
+
+buildGallery(galleryData);
+</script>
+<script src="js/shared.js"></script>
+</body>
+</html>

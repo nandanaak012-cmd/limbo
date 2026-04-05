@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Book Now — Limbo Automotive</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+/* STEP WIZARD */
+.stepper { display:flex; align-items:center; gap:0; margin-bottom:3rem; }
+.step-item { display:flex; align-items:center; flex:1; }
+.step-circle-w {
+  width:44px; height:44px; border-radius:50%; border:1.5px solid var(--border-hover);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Bebas Neue',sans-serif; font-size:1.1rem; color:var(--muted);
+  background:var(--card); flex-shrink:0; transition:all 0.3s; cursor:default;
+}
+.step-item.active .step-circle-w { border-color:var(--gold); color:var(--gold); background:var(--gold-dim); }
+.step-item.done .step-circle-w { border-color:var(--green); color:var(--green); background:rgba(76,175,110,0.1); }
+.step-connector { height:1px; background:var(--border); flex:1; margin:0 0.5rem; }
+.step-item.done .step-connector, .step-item.active ~ .step-item:first-of-type .step-connector { background:var(--border); }
+.step-label { font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--subtle); margin-top:0.3rem; display:block; text-align:center; }
+.step-stack { display:flex; flex-direction:column; align-items:center; }
+
+/* STEP CONTENT */
+.step-panel { display:none; }
+.step-panel.active { display:block; }
+
+/* SERVICE SELECT CARDS */
+.service-pick-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.5rem; }
+.svc-pick-card {
+  background:var(--card); border:1px solid var(--border); border-radius:4px;
+  padding:1.5rem 1.25rem; cursor:pointer; transition:all 0.2s; text-align:center;
+}
+.svc-pick-card:hover { border-color:var(--border-hover); background:var(--card2); }
+.svc-pick-card.selected { border-color:var(--gold); background:var(--gold-dim2); }
+.svc-pick-icon { font-size:2rem; display:block; margin-bottom:0.65rem; }
+.svc-pick-name { font-size:0.8rem; font-weight:700; letter-spacing:0.04em; color:var(--text); }
+.svc-pick-price { font-size:0.7rem; color:var(--muted); margin-top:0.25rem; font-family:'Space Mono',monospace; }
+
+/* CALENDAR */
+.cal-nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; }
+.cal-month { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:0.08em; color:var(--text); }
+.cal-btn { background:transparent; border:1px solid var(--border-hover); color:var(--muted); width:32px; height:32px; border-radius:2px; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
+.cal-btn:hover { border-color:var(--gold); color:var(--gold); }
+.cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+.cal-header { text-align:center; font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--subtle); padding:0.25rem 0; }
+.cal-day {
+  aspect-ratio:1; display:flex; align-items:center; justify-content:center;
+  border-radius:2px; font-size:0.82rem; cursor:pointer; transition:all 0.15s;
+  border:1px solid transparent;
+}
+.cal-day:hover:not(.disabled):not(.empty) { background:var(--gold-dim); border-color:rgba(201,168,76,0.3); color:var(--gold); }
+.cal-day.selected { background:var(--gold); color:var(--black); font-weight:700; }
+.cal-day.today:not(.selected) { border-color:rgba(201,168,76,0.4); color:var(--gold); }
+.cal-day.disabled { color:var(--subtle); cursor:not-allowed; opacity:0.4; }
+.cal-day.empty { cursor:default; }
+.cal-day.sunday { color:var(--subtle); cursor:not-allowed; opacity:0.35; }
+
+/* TIME SLOTS */
+.time-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0.6rem; margin-top:1.25rem; }
+.time-slot { background:var(--card); border:1px solid var(--border-hover); border-radius:2px; padding:0.6rem; text-align:center; font-size:0.78rem; font-family:'Space Mono',monospace; cursor:pointer; transition:all 0.15s; color:var(--muted); }
+.time-slot:hover:not(.booked) { border-color:var(--gold); color:var(--gold); background:var(--gold-dim2); }
+.time-slot.selected { background:var(--gold); border-color:var(--gold); color:var(--black); font-weight:700; }
+.time-slot.booked { background:transparent; color:var(--subtle); cursor:not-allowed; opacity:0.4; text-decoration:line-through; }
+
+/* SUMMARY */
+.summary-card { background:var(--card); border:1px solid var(--border); border-radius:4px; overflow:hidden; margin-bottom:2rem; }
+.summary-header { background:var(--gold-dim2); border-bottom:1px solid var(--border); padding:1rem 1.5rem; }
+.summary-header h4 { font-family:'Bebas Neue',sans-serif; font-size:1.2rem; letter-spacing:0.08em; color:var(--gold); }
+.summary-row { display:flex; justify-content:space-between; padding:0.75rem 1.5rem; border-bottom:1px solid var(--border); font-size:0.85rem; }
+.summary-row:last-child { border-bottom:none; }
+.summary-key { color:var(--muted); }
+.summary-val { color:var(--text); font-weight:500; }
+.summary-val.empty { color:var(--subtle); font-style:italic; }
+
+/* CONFIRM */
+.confirm-success { display:none; text-align:center; padding:3rem 2rem; }
+.confirm-icon { font-size:4rem; margin-bottom:1rem; display:block; }
+.confirm-title { font-family:'Bebas Neue',sans-serif; font-size:3rem; letter-spacing:0.08em; color:var(--gold); margin-bottom:0.75rem; }
+.confirm-ref { background:var(--card); border:1px solid var(--border); border-radius:4px; display:inline-block; padding:0.5rem 1.5rem; font-family:'Space Mono',monospace; font-size:0.85rem; color:var(--gold); margin-bottom:1.25rem; }
+.confirm-detail { font-size:0.88rem; color:var(--muted); max-width:420px; margin:0 auto; line-height:1.75; }
+
+/* NAV BUTTONS */
+.step-nav { display:flex; justify-content:space-between; align-items:center; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border); }
+
+/* LAYOUT */
+.book-layout { display:grid; grid-template-columns:1.6fr 1fr; gap:3rem; align-items:start; }
+.book-main { }
+.book-sidebar { position:sticky; top:7rem; }
+
+@media(max-width:1024px){ .book-layout{grid-template-columns:1fr;} .book-sidebar{position:static;} .service-pick-grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:640px){ .service-pick-grid{grid-template-columns:1fr 1fr;} .time-grid{grid-template-columns:repeat(3,1fr);} }
+</style>
+<link rel="stylesheet" href="css/shared.css">
+</head>
+<body>
+<nav id="main-nav"></nav>
+<div class="mobile-nav" id="mobile-nav"></div>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Book Now</div>
+    <div class="section-tag">Reserve Your Slot</div>
+    <h1 class="page-title">BOOK YOUR<em>SERVICE.</em></h1>
+    <div class="gold-line"></div>
+    <p class="page-sub">Reserve your workshop slot in four easy steps. We'll confirm within 24 hours and send a full preparation checklist.</p>
+  </div>
+</div>
+
+<div class="page-content">
+  <div class="book-layout">
+
+    <!-- MAIN FORM -->
+    <div class="book-main">
+
+      <!-- STEPPER -->
+      <div class="stepper" id="stepper">
+        <div class="step-item active" id="si0">
+          <div class="step-stack"><div class="step-circle-w">1</div><span class="step-label">Service</span></div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-item" id="si1">
+          <div class="step-stack"><div class="step-circle-w">2</div><span class="step-label">Details</span></div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-item" id="si2">
+          <div class="step-stack"><div class="step-circle-w">3</div><span class="step-label">Schedule</span></div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-item" id="si3">
+          <div class="step-stack" style="flex:0"><div class="step-circle-w">4</div><span class="step-label">Confirm</span></div>
+        </div>
+      </div>
+
+      <!-- STEP 1: SERVICE -->
+      <div class="step-panel active" id="step1">
+        <div class="section-tag">Step 1 of 4</div>
+        <h2 class="sec-title" style="margin-bottom:0.5rem;">CHOOSE<br>YOUR SERVICE</h2>
+        <div class="gold-line"></div>
+        <p style="color:var(--muted);font-size:0.88rem;margin-bottom:2rem;">Select one or more services. Our team will prepare a combined quote for multi-service bookings.</p>
+        <div class="service-pick-grid" id="svcGrid">
+          <div class="svc-pick-card" onclick="toggleSvc(this,'Custom Painting')"><span class="svc-pick-icon">🎨</span><div class="svc-pick-name">Custom Painting</div><div class="svc-pick-price">from ₹18,000</div></div>
+          <div class="svc-pick-card" onclick="toggleSvc(this,'Vinyl Wrapping')"><span class="svc-pick-icon">🔵</span><div class="svc-pick-name">Vinyl Wrapping</div><div class="svc-pick-price">from ₹12,000</div></div>
+          <div class="svc-pick-card" onclick="toggleSvc(this,'Accessories & Mods')"><span class="svc-pick-icon">⚙️</span><div class="svc-pick-name">Accessories & Mods</div><div class="svc-pick-price">from ₹3,500</div></div>
+          <div class="svc-pick-card" onclick="toggleSvc(this,'Tyre Upsizing')"><span class="svc-pick-icon">🔧</span><div class="svc-pick-name">Tyre Upsizing</div><div class="svc-pick-price">from ₹800/tyre</div></div>
+          <div class="svc-pick-card" onclick="toggleSvc(this,'Detailing')"><span class="svc-pick-icon">✨</span><div class="svc-pick-name">Detailing</div><div class="svc-pick-price">from ₹4,500</div></div>
+          <div class="svc-pick-card" onclick="toggleSvc(this,'Bike Customization')"><span class="svc-pick-icon">🏍️</span><div class="svc-pick-name">Bike Customization</div><div class="svc-pick-price">from ₹6,000</div></div>
+        </div>
+        <div class="step-nav"><div></div><button class="btn-primary" onclick="nextStep(1)">Next — Vehicle Details →</button></div>
+      </div>
+
+      <!-- STEP 2: DETAILS -->
+      <div class="step-panel" id="step2">
+        <div class="section-tag">Step 2 of 4</div>
+        <h2 class="sec-title" style="margin-bottom:0.5rem;">VEHICLE &<br>CONTACT DETAILS</h2>
+        <div class="gold-line"></div>
+        <div style="margin-top:1.5rem;">
+          <p style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--gold);letter-spacing:0.12em;margin-bottom:1.25rem;">YOUR INFORMATION</p>
+          <div class="form-row">
+            <div class="form-group"><label>Full Name *</label><input type="text" id="b_name" placeholder="Arjun Sharma"/></div>
+            <div class="form-group"><label>Phone / WhatsApp *</label><input type="tel" id="b_phone" placeholder="+91 98xxx xxxxx"/></div>
+          </div>
+          <div class="form-group"><label>Email Address</label><input type="email" id="b_email" placeholder="arjun@email.com"/></div>
+
+          <p style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--gold);letter-spacing:0.12em;margin-bottom:1.25rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">YOUR VEHICLE</p>
+          <div class="form-row">
+            <div class="form-group"><label>Make *</label><input type="text" id="b_make" placeholder="Honda, Mahindra, RE..."/></div>
+            <div class="form-group"><label>Model & Year *</label><input type="text" id="b_model" placeholder="Civic 2019, Thar 2022..."/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Vehicle Type</label>
+              <select id="b_vtype">
+                <option value="">— Select —</option>
+                <option>Hatchback</option><option>Sedan</option><option>SUV / MUV</option>
+                <option>Luxury / Sports Car</option><option>Motorcycle / Bike</option><option>Other</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Colour</label><input type="text" id="b_color" placeholder="Pearl White, Midnight Black..."/></div>
+          </div>
+          <div class="form-group">
+            <label>Special Requirements / Notes</label>
+            <textarea id="b_notes" placeholder="Describe your vision, reference colours, specific finish, any existing damage we should know about..."></textarea>
+          </div>
+        </div>
+        <div class="step-nav">
+          <button class="btn-outline" onclick="prevStep(2)">← Back</button>
+          <button class="btn-primary" onclick="nextStep(2)">Next — Pick a Date →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: SCHEDULE -->
+      <div class="step-panel" id="step3">
+        <div class="section-tag">Step 3 of 4</div>
+        <h2 class="sec-title" style="margin-bottom:0.5rem;">PICK YOUR<br>DATE & TIME</h2>
+        <div class="gold-line"></div>
+        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:2rem;margin-top:0.5rem;">Select a preferred drop-off date. Sundays are closed. Slots marked as booked are unavailable.</p>
+
+        <div class="card" style="margin-bottom:1.5rem;">
+          <div class="cal-nav">
+            <button class="cal-btn" onclick="changeMonth(-1)">‹</button>
+            <div class="cal-month" id="calMonth"></div>
+            <button class="cal-btn" onclick="changeMonth(1)">›</button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+
+        <div id="timeSlotsWrap" style="display:none;">
+          <label style="display:block;margin-bottom:0.5rem;">Available Time Slots for <span id="selectedDateLabel" style="color:var(--gold);"></span></label>
+          <div class="time-grid" id="timeGrid"></div>
+        </div>
+
+        <div class="step-nav" style="margin-top:2rem;">
+          <button class="btn-outline" onclick="prevStep(3)">← Back</button>
+          <button class="btn-primary" onclick="nextStep(3)">Review & Confirm →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: CONFIRM -->
+      <div class="step-panel" id="step4">
+        <div id="confirmForm">
+          <div class="section-tag">Step 4 of 4</div>
+          <h2 class="sec-title" style="margin-bottom:0.5rem;">REVIEW &<br>CONFIRM</h2>
+          <div class="gold-line"></div>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:2rem;margin-top:0.5rem;">Please review your booking details before submitting. Our team will confirm via WhatsApp within 24 hours.</p>
+
+          <div class="summary-card" id="summaryCard">
+            <div class="summary-header"><h4>Booking Summary</h4></div>
+            <div class="summary-row"><span class="summary-key">Service(s)</span><span class="summary-val" id="sum_svc">—</span></div>
+            <div class="summary-row"><span class="summary-key">Name</span><span class="summary-val" id="sum_name">—</span></div>
+            <div class="summary-row"><span class="summary-key">Phone</span><span class="summary-val" id="sum_phone">—</span></div>
+            <div class="summary-row"><span class="summary-key">Vehicle</span><span class="summary-val" id="sum_vehicle">—</span></div>
+            <div class="summary-row"><span class="summary-key">Preferred Date</span><span class="summary-val" id="sum_date">—</span></div>
+            <div class="summary-row"><span class="summary-key">Time Slot</span><span class="summary-val" id="sum_time">—</span></div>
+            <div class="summary-row"><span class="summary-key">Notes</span><span class="summary-val" id="sum_notes">—</span></div>
+          </div>
+
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.25rem;margin-bottom:2rem;font-size:0.83rem;color:var(--muted);">
+            <strong style="color:var(--text);">What happens next:</strong> Once submitted, our team will review your booking and send a WhatsApp confirmation with the exact quote, drop-off instructions, and any preparation tips for your vehicle.
+          </div>
+
+          <div class="step-nav">
+            <button class="btn-outline" onclick="prevStep(4)">← Back</button>
+            <button class="btn-primary" onclick="confirmBooking()">Confirm Booking ✓</button>
+          </div>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="confirm-success" id="confirmSuccess">
+          <span class="confirm-icon">🏆</span>
+          <div class="confirm-title">BOOKING CONFIRMED!</div>
+          <div class="confirm-ref" id="bookingRef">REF: LBA-2024-0000</div>
+          <p class="confirm-detail">Your booking has been submitted. Our team will WhatsApp you within 24 hours to confirm your slot and share the detailed quote. Thank you for choosing Limbo Automotive!</p>
+          <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <a href="gallery.html" class="btn-ghost">View Gallery</a>
+            <a href="services.html" class="btn-ghost">Explore Services</a>
+            <a href="index.html" class="btn-outline">Back to Home</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end book-main -->
+
+    <!-- SIDEBAR -->
+    <div class="book-sidebar reveal">
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;">Workshop Info</div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div style="display:flex;gap:0.75rem;align-items:flex-start;font-size:0.83rem;">
+            <span style="font-size:1rem;flex-shrink:0;">📍</span>
+            <span style="color:var(--muted);">Hennur-Bagalur Road,Bengaluru — 562149</span>
+          </div>
+          <div style="display:flex;gap:0.75rem;align-items:center;font-size:0.83rem;">
+            <span style="font-size:1rem;flex-shrink:0;">📞</span>
+            <a href="tel:+918590969243" style="color:var(--muted);text-decoration:none;">+91 8590969243</a>
+          </div>
+          <div style="display:flex;gap:0.75rem;align-items:center;font-size:0.83rem;">
+            <span style="font-size:1rem;flex-shrink:0;">🕐</span>
+            <span style="color:var(--muted);">Mon–Sat: 9 AM – 7 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;">What to bring</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.65rem;">
+          <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.6rem;"><span style="color:var(--gold);flex-shrink:0;">→</span>Vehicle RC / registration</li>
+          <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.6rem;"><span style="color:var(--gold);flex-shrink:0;">→</span>Insurance documents</li>
+          <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.6rem;"><span style="color:var(--gold);flex-shrink:0;">→</span>Reference images (optional)</li>
+          <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.6rem;"><span style="color:var(--gold);flex-shrink:0;">→</span>Empty the boot / seat bags</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;">Not ready to book?</div>
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;line-height:1.65;">Send us a quick enquiry or try our tyre calculator first.</p>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <a href="enquire.html" class="btn-ghost" style="text-align:center;">Send an Enquiry</a>
+          <a href="tyre-calc.html" class="btn-ghost" style="text-align:center;">Tyre Calculator</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer id="main-footer"></footer>
+<script src="shared.js"></script>
+<script>
+let currentStep = 1;
+let selectedServices = [];
+let selectedDate = null;
+let selectedTime = null;
+let calYear, calMonth;
+
+const today = new Date();
+calYear = today.getFullYear();
+calMonth = today.getMonth();
+
+// SERVICES
+function toggleSvc(el, name) {
+  el.classList.toggle('selected');
+  if (el.classList.contains('selected')) {
+    if (!selectedServices.includes(name)) selectedServices.push(name);
+  } else {
+    selectedServices = selectedServices.filter(s => s !== name);
+  }
+}
+
+// STEPPER
+function goToStep(n) {
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById('step' + i).classList.toggle('active', i === n);
+    const si = document.getElementById('si' + (i - 1));
+    si.classList.remove('active', 'done');
+    if (i < n) si.classList.add('done');
+    if (i === n) si.classList.add('active');
+  }
+  currentStep = n;
+  window.scrollTo({ top: document.querySelector('.page-content').offsetTop - 80, behavior: 'smooth' });
+}
+
+function nextStep(from) {
+  if (from === 1 && selectedServices.length === 0) { alert('Please select at least one service.'); return; }
+  if (from === 2) {
+    if (!document.getElementById('b_name').value.trim()) { alert('Please enter your name.'); return; }
+    if (!document.getElementById('b_phone').value.trim()) { alert('Please enter your phone number.'); return; }
+    if (!document.getElementById('b_make').value.trim() || !document.getElementById('b_model').value.trim()) { alert('Please enter your vehicle make and model.'); return; }
+  }
+  if (from === 3) {
+    if (!selectedDate) { alert('Please select a date.'); return; }
+    if (!selectedTime) { alert('Please select a time slot.'); return; }
+    populateSummary();
+  }
+  goToStep(from + 1);
+}
+
+function prevStep(from) { goToStep(from - 1); }
+
+// CALENDAR
+const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const bookedDates = [5, 8, 12, 15, 19, 22]; // fake booked days of month
+
+function renderCal() {
+  document.getElementById('calMonth').textContent = monthNames[calMonth] + ' ' + calYear;
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d => {
+    const h = document.createElement('div');
+    h.className = 'cal-header'; h.textContent = d; grid.appendChild(h);
+  });
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  for (let i = 0; i < firstDay; i++) {
+    const empty = document.createElement('div'); empty.className = 'cal-day empty'; grid.appendChild(empty);
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dayEl = document.createElement('div');
+    const dateObj = new Date(calYear, calMonth, d);
+    const isPast = dateObj < new Date(today.setHours(0,0,0,0));
+    const isSun = dateObj.getDay() === 0;
+    const isToday = d === new Date().getDate() && calMonth === new Date().getMonth() && calYear === new Date().getFullYear();
+    dayEl.textContent = d;
+    dayEl.className = 'cal-day';
+    if (isPast || isSun) dayEl.classList.add(isSun ? 'sunday' : 'disabled');
+    else if (isToday) dayEl.classList.add('today');
+    if (selectedDate && selectedDate.d === d && selectedDate.m === calMonth && selectedDate.y === calYear) dayEl.classList.add('selected');
+    if (!isPast && !isSun) {
+      dayEl.onclick = () => pickDate(d, dayEl);
+    }
+    grid.appendChild(dayEl);
+  }
+}
+
+function pickDate(d, el) {
+  selectedDate = { d, m: calMonth, y: calYear };
+  selectedTime = null;
+  document.querySelectorAll('.cal-day.selected').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  const label = `${d} ${monthNames[calMonth]} ${calYear}`;
+  document.getElementById('selectedDateLabel').textContent = label;
+  renderTimeSlots(d);
+  document.getElementById('timeSlotsWrap').style.display = 'block';
+}
+
+function renderTimeSlots(day) {
+  const slots = ['9:00 AM','10:00 AM','11:00 AM','12:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM'];
+  const booked = day % 3 === 0 ? ['11:00 AM','3:00 PM'] : day % 2 === 0 ? ['9:00 AM','2:00 PM'] : [];
+  const grid = document.getElementById('timeGrid');
+  grid.innerHTML = '';
+  slots.forEach(t => {
+    const el = document.createElement('div');
+    el.className = 'time-slot' + (booked.includes(t) ? ' booked' : '');
+    el.textContent = t;
+    if (!booked.includes(t)) {
+      el.onclick = () => {
+        document.querySelectorAll('.time-slot.selected').forEach(e => e.classList.remove('selected'));
+        el.classList.add('selected');
+        selectedTime = t;
+      };
+    }
+    grid.appendChild(el);
+  });
+}
+
+function changeMonth(dir) {
+  calMonth += dir;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCal();
+}
+
+function populateSummary() {
+  const name = document.getElementById('b_name').value.trim();
+  const phone = document.getElementById('b_phone').value.trim();
+  const make = document.getElementById('b_make').value.trim();
+  const model = document.getElementById('b_model').value.trim();
+  const notes = document.getElementById('b_notes').value.trim();
+  document.getElementById('sum_svc').textContent = selectedServices.join(', ') || '—';
+  document.getElementById('sum_name').textContent = name || '—';
+  document.getElementById('sum_phone').textContent = phone || '—';
+  document.getElementById('sum_vehicle').textContent = (make && model) ? `${make} ${model}` : '—';
+  document.getElementById('sum_date').textContent = selectedDate ? `${selectedDate.d} ${monthNames[selectedDate.m]} ${selectedDate.y}` : '—';
+  document.getElementById('sum_time').textContent = selectedTime || '—';
+  document.getElementById('sum_notes').textContent = notes || '(none)';
+}
+
+function confirmBooking() {
+  const name = document.getElementById('b_name').value.trim();
+  const make = document.getElementById('b_make').value.trim();
+  const model = document.getElementById('b_model').value.trim();
+  const dateStr = selectedDate ? `${selectedDate.d}/${selectedDate.m + 1}/${selectedDate.y}` : '';
+
+  // --- ADD THE WHATSAPP LOGIC HERE ---
+  const whatsappMsg = `Hi Limbo Auto, I am ${name}. I want to book a service for my ${make} ${model} on ${dateStr} at ${selectedTime}. Services: ${selectedServices.join(', ')}`;
+  window.open(`https://wa.me/918590969243?text=${encodeURIComponent(whatsappMsg)}`, '_blank');
+  // ------------------------------------
+
+  const ref = 'LBA-' + calYear + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+  document.getElementById('bookingRef').textContent = 'REF: ' + ref;
+  document.getElementById('confirmForm').style.display = 'none';
+  document.getElementById('confirmSuccess').style.display = 'block';
+  document.getElementById('si3').classList.add('done');
+  showToast('✓ Booking confirmed! Ref: ' + ref);
+}
+
+// INIT
+renderCal();
+</script>
+<script src="js/shared.js"></script>
+</body>
+</html>
