@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Enquire — Limbo Automotive</title>
+<title>Enquire — Limbo Performance</title>
 <link rel="stylesheet" href="shared.css"/>
 <style>
 .enquire-layout { display:grid; grid-template-columns:1fr 1.5fr; gap:4rem; align-items:start; }
@@ -19,15 +19,15 @@
 .contact-row:last-child { border-bottom:1px solid var(--border); }
 .contact-row:hover { border-color:var(--border-hover); }
 .contact-icon {
-  width:44px; height:44px; background:var(--gold-dim);
-  border:1px solid rgba(201,168,76,0.25); border-radius:4px;
+  width:44px; height:44px; background:var(--purple-dim);
+  border:1px solid rgba(157,78,221,0.25); border-radius:4px;
   display:flex; align-items:center; justify-content:center;
   font-size:1.15rem; flex-shrink:0;
 }
 .contact-label { font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); margin-bottom:0.15rem; }
 .contact-value { font-size:0.9rem; color:var(--text); font-weight:500; }
 .contact-action { margin-left:auto; }
-.contact-action a { font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); text-decoration:none; }
+.contact-action a { font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--purple); text-decoration:none; }
 
 .hours-table { width:100%; background:var(--card); border:1px solid var(--border); border-radius:4px; border-collapse:collapse; overflow:hidden; margin-bottom:2rem; }
 .hours-table tr { border-bottom:1px solid var(--border); }
@@ -35,22 +35,22 @@
 .hours-table td { padding:0.65rem 1rem; font-size:0.83rem; }
 .hours-table td:first-child { color:var(--muted); }
 .hours-table td:last-child { color:var(--text); font-weight:500; text-align:right; }
-.hours-table .today { background:var(--gold-dim2); }
-.hours-table .today td:last-child { color:var(--gold); }
+.hours-table .today { background:var(--purple-dim2); }
+.hours-table .today td:last-child { color:var(--purple); }
 
 /* FORM PANEL */
 .form-panel { background:var(--card); border:1px solid var(--border); border-radius:4px; padding:2.5rem; }
-.form-section-title { font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:0.08em; color:var(--gold); margin-bottom:1.25rem; margin-top:1.75rem; padding-top:1.25rem; border-top:1px solid var(--border); }
+.form-section-title { font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:0.08em; color:var(--purple); margin-bottom:1.25rem; margin-top:1.75rem; padding-top:1.25rem; border-top:1px solid var(--border); }
 .form-section-title:first-of-type { margin-top:0; padding-top:0; border-top:none; }
 .char-count { float:right; font-size:0.7rem; color:var(--subtle); font-weight:400; }
 .checkbox-group { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; }
 .checkbox-item { display:flex; align-items:center; gap:0.6rem; cursor:pointer; }
-.checkbox-item input[type="checkbox"] { width:16px; height:16px; accent-color:var(--gold); flex-shrink:0; cursor:pointer; }
+.checkbox-item input[type="checkbox"] { width:16px; height:16px; accent-color:var(--purple); flex-shrink:0; cursor:pointer; }
 .checkbox-item span { font-size:0.83rem; color:var(--muted); }
 
 .rating-group { display:flex; gap:0.5rem; }
 .rating-btn { width:38px; height:38px; border:1px solid var(--border-hover); background:transparent; color:var(--muted); border-radius:2px; font-size:0.85rem; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.15s; }
-.rating-btn:hover,.rating-btn.sel { background:var(--gold); border-color:var(--gold); color:var(--black); font-weight:700; }
+.rating-btn:hover,.rating-btn.sel { background:var(--purple); border-color:var(--purple); color:var(--black); font-weight:700; }
 
 .success-panel { display:none; background:rgba(92,184,92,0.08); border:1px solid rgba(92,184,92,0.25); border-radius:4px; padding:2rem; text-align:center; margin-top:1rem; }
 .success-panel h3 { font-family:'Bebas Neue',sans-serif; font-size:1.8rem; color:#5cb85c; margin-bottom:0.5rem; letter-spacing:0.06em; }
@@ -65,7 +65,7 @@
 }
 .map-grid-bg {
   position:absolute; inset:0;
-  background-image:linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-image:linear-gradient(rgba(157,78,221,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(157,78,221,0.04) 1px, transparent 1px);
   background-size:30px 30px;
 }
 .map-pin { font-size:2.5rem; position:relative; z-index:1; }
@@ -88,7 +88,7 @@
     <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Enquire</div>
     <div class="section-tag">Get in Touch</div>
     <h1 class="page-title">LET'S<em>TALK.</em></h1>
-    <div class="gold-line"></div>
+    <div class="purple-line"></div>
     <p class="page-sub">Have a question about a service, need a quote, or just want to chat about your build? Drop us a message and we'll respond within a few hours.</p>
   </div>
 </div>
@@ -108,8 +108,8 @@
         </div>
         <div class="contact-row">
           <div class="contact-icon">✉️</div>
-          <div><div class="contact-label">Email</div><div class="contact-value">kannanpsreedharan18@gmail.com</div></div>
-          <div class="contact-action"><a href="mailto:kannanpsreedharan18@gmail.com">Send →</a></div>
+          <div><div class="contact-label">Email</div><div class="contact-value">limboperformance@gmail.com</div></div>
+          <div class="contact-action"><a href="mailto:limboperformance@gmail.com">Send →</a></div>
         </div>
         <div class="contact-row">
           <div class="contact-icon">📍</div>
@@ -140,8 +140,8 @@
       </div>
 
       <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.25rem;">
-        <div style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;">Response Time</div>
-        <p style="font-size:0.83rem;color:var(--muted);line-height:1.65;">We typically respond to all enquiries within <strong style="color:var(--text);">2–4 hours</strong> during workshop hours. For urgent queries, WhatsApp is fastest. For bookings, use our <a href="book.html" style="color:var(--gold);text-decoration:none;">Book Now</a> page.</p>
+        <div style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--purple);margin-bottom:0.6rem;">Response Time</div>
+        <p style="font-size:0.83rem;color:var(--muted);line-height:1.65;">We typically respond to all enquiries within <strong style="color:var(--text);">2–4 hours</strong> during workshop hours. For urgent queries, WhatsApp is fastest. For bookings, use our <a href="book.html" style="color:var(--purple);text-decoration:none;">Book Now</a> page.</p>
       </div>
     </div>
 
@@ -216,7 +216,7 @@
 
       <div class="success-panel" id="successPanel">
         <h3>ENQUIRY SENT!</h3>
-        <p>Thanks for reaching out. Our team will get back to you within 2–4 hours during workshop hours. For urgent queries, WhatsApp us at +91 98440 77622.</p>
+        <p>Thanks for reaching out. Our team will get back to you within 2–4 hours during workshop hours. For urgent queries, call us at +91 8590969243.</p>
         <div style="margin-top:1.25rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
           <a href="gallery.html" class="btn-ghost">View Gallery</a>
           <a href="book.html" class="btn-ghost">Book a Service</a>
@@ -234,22 +234,73 @@ function updateChar(el) {
   document.getElementById('charCount').textContent = el.value.length;
 }
 function submitEnquiry() {
-  const name = document.getElementById('e_name').value.trim();
-  const phone = document.getElementById('e_phone').value.trim();
-  const vehicle = document.getElementById('e_make').value.trim() + " " + document.getElementById('e_model').value.trim();
-  const message = document.getElementById('e_msg').value.trim();
+  const name    = document.getElementById('e_name').value.trim();
+  const phone   = document.getElementById('e_phone').value.trim();
+  const email   = document.getElementById('e_email').value.trim();
+  const make    = document.getElementById('e_make').value.trim();
+  const model   = document.getElementById('e_model').value.trim();
+  const vtype   = document.getElementById('e_vtype').value.trim();
+  const budget  = document.getElementById('e_budget').value.trim();
+  const msg     = document.getElementById('e_msg').value.trim();
+  const source  = document.getElementById('e_source').value.trim();
 
+  const serviceCheckboxes = document.querySelectorAll('.checkbox-group input[type="checkbox"]:checked');
+  const services = Array.from(serviceCheckboxes).map(cb => cb.nextElementSibling.textContent).join(", ") || "None selected";
+
+  // Validation
   if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
 
-  // --- ADD THE WHATSAPP LOGIC HERE ---
-  const whatsappMsg = `Hi Limbo Auto, I am ${name}. I have an enquiry regarding my ${vehicle}. Message: ${message}`;
-  window.open(`https://wa.me/918590969243?text=${encodeURIComponent(whatsappMsg)}`, '_blank');
-  // ------------------------------------
+  const phoneRegex = /^\d{10}$/;
+  if (!phoneRegex.test(phone)) {
+    alert('Please enter a valid 10-digit phone number (numbers only, no spaces or dashes).');
+    return;
+  }
 
-  document.getElementById('successPanel').style.display = 'block';
-  document.querySelector('.form-panel').scrollIntoView({ behavior: 'smooth', block: 'end' });
-  showToast('✓ Enquiry sent! Opening WhatsApp...');
+  // ── Replace YOUR_FORM_ID below with your Formspree form ID ──
+  // Sign up free at https://formspree.io, create a form, and paste your endpoint.
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/xdapyppd";
+
+  const btn = document.querySelector('.form-panel .btn-primary');
+  btn.disabled = true;
+  btn.textContent = "Sending...";
+
+  fetch(FORMSPREE_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      "Customer Name": name,
+      "Phone": phone,
+      "Email": email,
+      "Vehicle": `${make} ${model} (${vtype})`,
+      "Services Interested": services,
+      "Budget": budget,
+      "Message": msg,
+      "How They Found Us": source
+    })
+  })
+  .then(async r => {
+    const data = await r.json();
+    if (r.ok) {
+      document.getElementById('successPanel').style.display = 'block';
+      document.querySelector('.form-panel').scrollIntoView({ behavior: 'smooth', block: 'end' });
+      showToast('✓ Enquiry sent to owner!');
+      btn.textContent = "Sent ✓";
+    } else {
+      throw new Error(data.error || "Submission failed");
+    }
+  })
+  .catch(e => {
+    btn.disabled = false;
+    btn.textContent = "Send Enquiry →";
+    if (FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID")) {
+      alert("Setup needed: Please create a free account at formspree.io and replace YOUR_FORM_ID in enquire.html with your form's ID.");
+    } else {
+      alert("Could not send enquiry. Please check your internet connection and try again.");
+    }
+    console.error(e);
+  });
 }
+
 </script>
 <script src="js/shared.js"></script>
 </body>

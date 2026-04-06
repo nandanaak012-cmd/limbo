@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Gallery — Limbo Automotive</title>
+<title>Gallery — Limbo Performance</title>
 <link rel="stylesheet" href="shared.css"/>
 <style>
 .filter-bar { display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:2.5rem; }
 .filter-btn { background:transparent; border:1px solid var(--border-hover); color:var(--muted); padding:0.5rem 1.3rem; border-radius:2px; font-size:0.73rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; transition:all 0.2s; font-family:'DM Sans',sans-serif; }
-.filter-btn:hover,.filter-btn.active { background:var(--gold); border-color:var(--gold); color:var(--black); }
+.filter-btn:hover,.filter-btn.active { background:var(--purple); border-color:var(--purple); color:var(--black); }
 
 /* MASONRY */
 .gallery-masonry { columns: 3; column-gap: 3px; }
@@ -29,7 +29,7 @@
   opacity:0; transition:opacity 0.3s; display:flex; flex-direction:column; justify-content:flex-end; padding:1.25rem;
 }
 .gallery-item:hover .gallery-overlay { opacity:1; }
-.g-cat { font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); margin-bottom:0.25rem; }
+.g-cat { font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--purple); margin-bottom:0.25rem; }
 .g-label { font-family:'Bebas Neue',sans-serif; font-size:1.15rem; letter-spacing:0.07em; color:var(--text); line-height:1.1; }
 .g-thumb-icon { opacity:0.1; margin-bottom:0.5rem; }
 .g-thumb-label { font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; opacity:0.3; }
@@ -42,13 +42,13 @@
 .lb-content { text-align:center; padding:2rem; max-width:600px; }
 .lb-visual { width:340px; height:260px; border-radius:4px; margin:0 auto 1.5rem; display:flex; align-items:center; justify-content:center; }
 .lb-title { font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:0.08em; color:var(--text); margin-bottom:0.5rem; }
-.lb-cat { font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); }
+.lb-cat { font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--purple); }
 .lb-nav { display:flex; gap:1rem; justify-content:center; margin-top:1.5rem; }
 
 /* STATS BAR */
 .stats-bar { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); margin-bottom:3rem; }
 .stats-bar-item { background:var(--card); padding:1.5rem; text-align:center; }
-.sb-num { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; color:var(--gold); line-height:1; }
+.sb-num { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; color:var(--purple); line-height:1; }
 .sb-label { font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-top:0.25rem; }
 
 @media(max-width:768px){ .gallery-masonry{columns:2;} }
@@ -67,7 +67,7 @@
     <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Gallery</div>
     <div class="section-tag">Our Portfolio</div>
     <h1 class="page-title">WORK THAT<em>SPEAKS.</em></h1>
-    <div class="gold-line"></div>
+    <div class="purple-line"></div>
     <p class="page-sub">Browse our portfolio of custom builds, paint jobs, wraps, accessories, and bike customizations from our Bengaluru workshop.</p>
   </div>
 </div>
@@ -120,14 +120,14 @@
 <script src="shared.js"></script>
 <script>
 const galleryData = [
-  { label:'Matte Black Full Respray', cat:'paint', gradient:'linear-gradient(135deg,#1a1a1a,#2d2d2d,#111)', accent:'#C9A84C', icon:'🚗' },
+  { label:'Matte Black Full Respray', cat:'paint', gradient:'linear-gradient(135deg,#1a1a1a,#2d2d2d,#111)', accent:'#9d4edd', icon:'🚗' },
   { label:'Candy Red BMW Wrap', cat:'wrap', gradient:'linear-gradient(135deg,#5a0a0a,#9B1B1B,#4a0808)', accent:'#ff6b6b', icon:'🔵' },
   { label:'Body Kit — XUV700', cat:'accessories', gradient:'linear-gradient(135deg,#0d1b2a,#1b3a5c,#0a1520)', accent:'#4a9eda', icon:'⚙️' },
-  { label:'Cafe Racer Bullet Build', cat:'bikes', gradient:'linear-gradient(135deg,#1a0d00,#3d2200,#1a0d00)', accent:'#C9A84C', icon:'🏍️' },
-  { label:'Satin Gold Wrap — Nexon', cat:'wrap', gradient:'linear-gradient(135deg,#2a1f00,#5c4400,#3a2c00)', accent:'#E8C97A', icon:'🔵' },
+  { label:'Cafe Racer Bullet Build', cat:'bikes', gradient:'linear-gradient(135deg,#1a0d00,#3d2200,#1a0d00)', accent:'#9d4edd', icon:'🏍️' },
+  { label:'Satin Purple Wrap — Nexon', cat:'wrap', gradient:'linear-gradient(135deg,#2a1f00,#5c4400,#3a2c00)', accent:'#c77dff', icon:'🔵' },
   { label:'Ceramic Coat — Creta', cat:'detailing', gradient:'linear-gradient(135deg,#0a0e1a,#1a2540,#080c18)', accent:'#8ab4ff', icon:'✨' },
   { label:'Ducati Custom Livery', cat:'bikes', gradient:'linear-gradient(135deg,#1a0000,#3d0000,#1a0000)', accent:'#ff4040', icon:'🏍️' },
-  { label:'Alloy Upgrade — Civic', cat:'accessories', gradient:'linear-gradient(135deg,#0d0d0d,#1f1f1f,#0a0a0a)', accent:'#C9A84C', icon:'⚙️' },
+  { label:'Alloy Upgrade — Civic', cat:'accessories', gradient:'linear-gradient(135deg,#0d0d0d,#1f1f1f,#0a0a0a)', accent:'#9d4edd', icon:'⚙️' },
   { label:'Midnight Blue Respray', cat:'paint', gradient:'linear-gradient(135deg,#000d1a,#001f40,#000d1a)', accent:'#4ab4ff', icon:'🎨' },
   { label:'Chrome Delete — Fortuner', cat:'wrap', gradient:'linear-gradient(135deg,#111,#222,#111)', accent:'#aaa', icon:'🔵' },
   { label:'LED DRL Upgrade — Thar', cat:'accessories', gradient:'linear-gradient(135deg,#1a1200,#382800,#1a1200)', accent:'#ffcc44', icon:'⚙️' },

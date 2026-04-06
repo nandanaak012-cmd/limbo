@@ -11,11 +11,17 @@
     { href: 'book.html',     label: 'Book Now', cta: true },
   ];
 
+  // Logo — uses absolute path so it works from any page
+  const LOGO_HTML = `<a href="/limbo/index.html" class="nav-logo">
+    <img src="/limbo/limbo1%20(1).png" alt="Limbo Performance" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"/>
+    <span class="nav-logo-text" style="display:none">LIMBO <span>PERFORMANCE</span></span>
+  </a>`;
+
   function buildNav() {
     const nav = document.getElementById('main-nav');
     if (!nav) return;
     nav.innerHTML = `
-      <a href="index.html" class="nav-logo">LIMBO<span>AUTO</span></a>
+      ${LOGO_HTML}
       <ul class="nav-links" id="navLinks">
         ${navLinks.map(l => `
           <li><a href="${l.href}"
@@ -44,8 +50,8 @@
     el.innerHTML = `
       <div class="footer-top">
         <div class="footer-brand">
-          <a href="index.html" class="nav-logo">LIMBO<span>AUTO</span></a>
-          <p>Premium automotive customization in Bengaluru. Crafting automotive artistry since 2012 — one paint job, one wrap, one tyre at a time.</p>
+          ${LOGO_HTML.replace('class="nav-logo"', 'class="nav-logo"')}
+          <p>Premium automotive customization in Bengaluru — Limbo Performance. Crafting automotive artistry since 2012, one paint job, one wrap, one tyre at a time.</p>
         </div>
         <div class="footer-col">
           <h4>Services</h4>
@@ -78,8 +84,11 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2024 Limbo Automotive. All rights reserved.</span>
-        <span>42, Auto Complex, Hosur Road, Bengaluru — 560068</span>
+        <span>© 2024 Limbo Performance. All rights reserved.</span>
+        <span>
+          <a href="tel:+918590969243" style="color:inherit;text-decoration:none;">+91 8590969243</a>
+          &nbsp;·&nbsp; Hennur-Bagalur Road, Bengaluru — 562149
+        </span>
       </div>
     `;
   }

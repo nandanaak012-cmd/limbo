@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Book Now — Limbo Automotive</title>
+<title>Book Now — Limbo Performance</title>
 <link rel="stylesheet" href="shared.css"/>
 <style>
 /* STEP WIZARD */
@@ -15,7 +15,7 @@
   font-family:'Bebas Neue',sans-serif; font-size:1.1rem; color:var(--muted);
   background:var(--card); flex-shrink:0; transition:all 0.3s; cursor:default;
 }
-.step-item.active .step-circle-w { border-color:var(--gold); color:var(--gold); background:var(--gold-dim); }
+.step-item.active .step-circle-w { border-color:var(--purple); color:var(--purple); background:var(--purple-dim); }
 .step-item.done .step-circle-w { border-color:var(--green); color:var(--green); background:rgba(76,175,110,0.1); }
 .step-connector { height:1px; background:var(--border); flex:1; margin:0 0.5rem; }
 .step-item.done .step-connector, .step-item.active ~ .step-item:first-of-type .step-connector { background:var(--border); }
@@ -33,7 +33,7 @@
   padding:1.5rem 1.25rem; cursor:pointer; transition:all 0.2s; text-align:center;
 }
 .svc-pick-card:hover { border-color:var(--border-hover); background:var(--card2); }
-.svc-pick-card.selected { border-color:var(--gold); background:var(--gold-dim2); }
+.svc-pick-card.selected { border-color:var(--purple); background:var(--purple-dim2); }
 .svc-pick-icon { font-size:2rem; display:block; margin-bottom:0.65rem; }
 .svc-pick-name { font-size:0.8rem; font-weight:700; letter-spacing:0.04em; color:var(--text); }
 .svc-pick-price { font-size:0.7rem; color:var(--muted); margin-top:0.25rem; font-family:'Space Mono',monospace; }
@@ -42,7 +42,7 @@
 .cal-nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; }
 .cal-month { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:0.08em; color:var(--text); }
 .cal-btn { background:transparent; border:1px solid var(--border-hover); color:var(--muted); width:32px; height:32px; border-radius:2px; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
-.cal-btn:hover { border-color:var(--gold); color:var(--gold); }
+.cal-btn:hover { border-color:var(--purple); color:var(--purple); }
 .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
 .cal-header { text-align:center; font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--subtle); padding:0.25rem 0; }
 .cal-day {
@@ -50,9 +50,9 @@
   border-radius:2px; font-size:0.82rem; cursor:pointer; transition:all 0.15s;
   border:1px solid transparent;
 }
-.cal-day:hover:not(.disabled):not(.empty) { background:var(--gold-dim); border-color:rgba(201,168,76,0.3); color:var(--gold); }
-.cal-day.selected { background:var(--gold); color:var(--black); font-weight:700; }
-.cal-day.today:not(.selected) { border-color:rgba(201,168,76,0.4); color:var(--gold); }
+.cal-day:hover:not(.disabled):not(.empty) { background:var(--purple-dim); border-color:rgba(157,78,221,0.3); color:var(--purple); }
+.cal-day.selected { background:var(--purple); color:var(--black); font-weight:700; }
+.cal-day.today:not(.selected) { border-color:rgba(157,78,221,0.4); color:var(--purple); }
 .cal-day.disabled { color:var(--subtle); cursor:not-allowed; opacity:0.4; }
 .cal-day.empty { cursor:default; }
 .cal-day.sunday { color:var(--subtle); cursor:not-allowed; opacity:0.35; }
@@ -60,14 +60,14 @@
 /* TIME SLOTS */
 .time-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0.6rem; margin-top:1.25rem; }
 .time-slot { background:var(--card); border:1px solid var(--border-hover); border-radius:2px; padding:0.6rem; text-align:center; font-size:0.78rem; font-family:'Space Mono',monospace; cursor:pointer; transition:all 0.15s; color:var(--muted); }
-.time-slot:hover:not(.booked) { border-color:var(--gold); color:var(--gold); background:var(--gold-dim2); }
-.time-slot.selected { background:var(--gold); border-color:var(--gold); color:var(--black); font-weight:700; }
+.time-slot:hover:not(.booked) { border-color:var(--purple); color:var(--purple); background:var(--purple-dim2); }
+.time-slot.selected { background:var(--purple); border-color:var(--purple); color:var(--black); font-weight:700; }
 .time-slot.booked { background:transparent; color:var(--subtle); cursor:not-allowed; opacity:0.4; text-decoration:line-through; }
 
 /* SUMMARY */
 .summary-card { background:var(--card); border:1px solid var(--border); border-radius:4px; overflow:hidden; margin-bottom:2rem; }
-.summary-header { background:var(--gold-dim2); border-bottom:1px solid var(--border); padding:1rem 1.5rem; }
-.summary-header h4 { font-family:'Bebas Neue',sans-serif; font-size:1.2rem; letter-spacing:0.08em; color:var(--gold); }
+.summary-header { background:var(--purple-dim2); border-bottom:1px solid var(--border); padding:1rem 1.5rem; }
+.summary-header h4 { font-family:'Bebas Neue',sans-serif; font-size:1.2rem; letter-spacing:0.08em; color:var(--purple); }
 .summary-row { display:flex; justify-content:space-between; padding:0.75rem 1.5rem; border-bottom:1px solid var(--border); font-size:0.85rem; }
 .summary-row:last-child { border-bottom:none; }
 .summary-key { color:var(--muted); }
@@ -77,8 +77,8 @@
 /* CONFIRM */
 .confirm-success { display:none; text-align:center; padding:3rem 2rem; }
 .confirm-icon { font-size:4rem; margin-bottom:1rem; display:block; }
-.confirm-title { font-family:'Bebas Neue',sans-serif; font-size:3rem; letter-spacing:0.08em; color:var(--gold); margin-bottom:0.75rem; }
-.confirm-ref { background:var(--card); border:1px solid var(--border); border-radius:4px; display:inline-block; padding:0.5rem 1.5rem; font-family:'Space Mono',monospace; font-size:0.85rem; color:var(--gold); margin-bottom:1.25rem; }
+.confirm-title { font-family:'Bebas Neue',sans-serif; font-size:3rem; letter-spacing:0.08em; color:var(--purple); margin-bottom:0.75rem; }
+.confirm-ref { background:var(--card); border:1px solid var(--border); border-radius:4px; display:inline-block; padding:0.5rem 1.5rem; font-family:'Space Mono',monospace; font-size:0.85rem; color:var(--purple); margin-bottom:1.25rem; }
 .confirm-detail { font-size:0.88rem; color:var(--muted); max-width:420px; margin:0 auto; line-height:1.75; }
 
 /* NAV BUTTONS */
@@ -105,7 +105,7 @@
     <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Book Now</div>
     <div class="section-tag">Reserve Your Slot</div>
     <h1 class="page-title">BOOK YOUR<em>SERVICE.</em></h1>
-    <div class="gold-line"></div>
+    <div class="purple-line"></div>
     <p class="page-sub">Reserve your workshop slot in four easy steps. We'll confirm within 24 hours and send a full preparation checklist.</p>
   </div>
 </div>
@@ -139,7 +139,7 @@
       <div class="step-panel active" id="step1">
         <div class="section-tag">Step 1 of 4</div>
         <h2 class="sec-title" style="margin-bottom:0.5rem;">CHOOSE<br>YOUR SERVICE</h2>
-        <div class="gold-line"></div>
+        <div class="purple-line"></div>
         <p style="color:var(--muted);font-size:0.88rem;margin-bottom:2rem;">Select one or more services. Our team will prepare a combined quote for multi-service bookings.</p>
         <div class="service-pick-grid" id="svcGrid">
           <div class="svc-pick-card" onclick="toggleSvc(this,'Custom Painting')"><span class="svc-pick-icon">🎨</span><div class="svc-pick-name">Custom Painting</div><div class="svc-pick-price">from ₹18,000</div></div>
@@ -156,16 +156,16 @@
       <div class="step-panel" id="step2">
         <div class="section-tag">Step 2 of 4</div>
         <h2 class="sec-title" style="margin-bottom:0.5rem;">VEHICLE &<br>CONTACT DETAILS</h2>
-        <div class="gold-line"></div>
+        <div class="purple-line"></div>
         <div style="margin-top:1.5rem;">
-          <p style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--gold);letter-spacing:0.12em;margin-bottom:1.25rem;">YOUR INFORMATION</p>
+          <p style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--purple);letter-spacing:0.12em;margin-bottom:1.25rem;">YOUR INFORMATION</p>
           <div class="form-row">
             <div class="form-group"><label>Full Name *</label><input type="text" id="b_name" placeholder="Arjun Sharma"/></div>
             <div class="form-group"><label>Phone / WhatsApp *</label><input type="tel" id="b_phone" placeholder="+91 98xxx xxxxx"/></div>
           </div>
           <div class="form-group"><label>Email Address</label><input type="email" id="b_email" placeholder="arjun@email.com"/></div>
 
-          <p style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--gold);letter-spacing:0.12em;margin-bottom:1.25rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">YOUR VEHICLE</p>
+          <p style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--purple);letter-spacing:0.12em;margin-bottom:1.25rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">YOUR VEHICLE</p>
           <div class="form-row">
             <div class="form-group"><label>Make *</label><input type="text" id="b_make" placeholder="Honda, Mahindra, RE..."/></div>
             <div class="form-group"><label>Model & Year *</label><input type="text" id="b_model" placeholder="Civic 2019, Thar 2022..."/></div>
@@ -196,7 +196,7 @@
       <div class="step-panel" id="step3">
         <div class="section-tag">Step 3 of 4</div>
         <h2 class="sec-title" style="margin-bottom:0.5rem;">PICK YOUR<br>DATE & TIME</h2>
-        <div class="gold-line"></div>
+        <div class="purple-line"></div>
         <p style="color:var(--muted);font-size:0.85rem;margin-bottom:2rem;margin-top:0.5rem;">Select a preferred drop-off date. Sundays are closed. Slots marked as booked are unavailable.</p>
 
         <div class="card" style="margin-bottom:1.5rem;">
@@ -209,7 +209,7 @@
         </div>
 
         <div id="timeSlotsWrap" style="display:none;">
-          <label style="display:block;margin-bottom:0.5rem;">Available Time Slots for <span id="selectedDateLabel" style="color:var(--gold);"></span></label>
+          <label style="display:block;margin-bottom:0.5rem;">Available Time Slots for <span id="selectedDateLabel" style="color:var(--purple);"></span></label>
           <div class="time-grid" id="timeGrid"></div>
         </div>
 
@@ -224,7 +224,7 @@
         <div id="confirmForm">
           <div class="section-tag">Step 4 of 4</div>
           <h2 class="sec-title" style="margin-bottom:0.5rem;">REVIEW &<br>CONFIRM</h2>
-          <div class="gold-line"></div>
+          <div class="purple-line"></div>
           <p style="color:var(--muted);font-size:0.88rem;margin-bottom:2rem;margin-top:0.5rem;">Please review your booking details before submitting. Our team will confirm via WhatsApp within 24 hours.</p>
 
           <div class="summary-card" id="summaryCard">
@@ -253,7 +253,7 @@
           <span class="confirm-icon">🏆</span>
           <div class="confirm-title">BOOKING CONFIRMED!</div>
           <div class="confirm-ref" id="bookingRef">REF: LBA-2024-0000</div>
-          <p class="confirm-detail">Your booking has been submitted. Our team will WhatsApp you within 24 hours to confirm your slot and share the detailed quote. Thank you for choosing Limbo Automotive!</p>
+          <p class="confirm-detail">Your booking has been submitted. Our team will WhatsApp you within 24 hours to confirm your slot and share the detailed quote. Thank you for choosing Limbo Performance!</p>
           <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
             <a href="gallery.html" class="btn-ghost">View Gallery</a>
             <a href="services.html" class="btn-ghost">Explore Services</a>
@@ -267,7 +267,7 @@
     <!-- SIDEBAR -->
     <div class="book-sidebar reveal">
       <div class="card" style="margin-bottom:1.5rem;">
-        <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;">Workshop Info</div>
+        <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--purple);margin-bottom:1.25rem;">Workshop Info</div>
         <div style="display:flex;flex-direction:column;gap:0.75rem;">
           <div style="display:flex;gap:0.75rem;align-items:flex-start;font-size:0.83rem;">
             <span style="font-size:1rem;flex-shrink:0;">📍</span>
@@ -285,17 +285,17 @@
       </div>
 
       <div class="card" style="margin-bottom:1.5rem;">
-        <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;">What to bring</div>
+        <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--purple);margin-bottom:1.25rem;">What to bring</div>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:0.65rem;">
-          <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.6rem;"><span style="color:var(--gold);flex-shrink:0;">→</span>Vehicle RC / registration</li>
-          <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.6rem;"><span style="color:var(--gold);flex-shrink:0;">→</span>Insurance documents</li>
-          <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.6rem;"><span style="color:var(--gold);flex-shrink:0;">→</span>Reference images (optional)</li>
-          <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.6rem;"><span style="color:var(--gold);flex-shrink:0;">→</span>Empty the boot / seat bags</li>
+          <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.6rem;"><span style="color:var(--purple);flex-shrink:0;">→</span>Vehicle RC / registration</li>
+          <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.6rem;"><span style="color:var(--purple);flex-shrink:0;">→</span>Insurance documents</li>
+          <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.6rem;"><span style="color:var(--purple);flex-shrink:0;">→</span>Reference images (optional)</li>
+          <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.6rem;"><span style="color:var(--purple);flex-shrink:0;">→</span>Empty the boot / seat bags</li>
         </ul>
       </div>
 
       <div class="card">
-        <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;">Not ready to book?</div>
+        <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--purple);margin-bottom:1.25rem;">Not ready to book?</div>
         <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;line-height:1.65;">Send us a quick enquiry or try our tyre calculator first.</p>
         <div style="display:flex;flex-direction:column;gap:0.6rem;">
           <a href="enquire.html" class="btn-ghost" style="text-align:center;">Send an Enquiry</a>
@@ -455,7 +455,7 @@ function confirmBooking() {
   const dateStr = selectedDate ? `${selectedDate.d}/${selectedDate.m + 1}/${selectedDate.y}` : '';
 
   // --- ADD THE WHATSAPP LOGIC HERE ---
-  const whatsappMsg = `Hi Limbo Auto, I am ${name}. I want to book a service for my ${make} ${model} on ${dateStr} at ${selectedTime}. Services: ${selectedServices.join(', ')}`;
+  const whatsappMsg = `Hi Limbo Performance, I am ${name}. I want to book a service for my ${make} ${model} on ${dateStr} at ${selectedTime}. Services: ${selectedServices.join(', ')}`;
   window.open(`https://wa.me/918590969243?text=${encodeURIComponent(whatsappMsg)}`, '_blank');
   // ------------------------------------
 
@@ -473,3 +473,4 @@ renderCal();
 <script src="js/shared.js"></script>
 </body>
 </html>
+

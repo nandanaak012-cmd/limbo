@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Tyre Calculator — Limbo Automotive</title>
+<title>Tyre Calculator — Limbo Performance</title>
 <link rel="stylesheet" href="shared.css"/>
 <style>
 input[type="number"] { font-family:'Space Mono',monospace; }
@@ -11,14 +11,14 @@ input[type="number"] { font-family:'Space Mono',monospace; }
 .calc-layout { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; }
 
 .input-panel { }
-.panel-title { font-family:'Space Mono',monospace; font-size:0.75rem; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; margin-bottom:1.5rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border); }
+.panel-title { font-family:'Space Mono',monospace; font-size:0.75rem; letter-spacing:0.15em; color:var(--purple); text-transform:uppercase; margin-bottom:1.5rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border); }
 
 .result-panel { background:var(--card); border:1px solid var(--border); border-radius:4px; padding:2rem; position:sticky; top:7rem; }
-.result-title { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:0.08em; color:var(--gold); margin-bottom:1.5rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border); }
+.result-title { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:0.08em; color:var(--purple); margin-bottom:1.5rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border); }
 .result-row { display:flex; justify-content:space-between; align-items:center; padding:0.7rem 0; border-bottom:1px solid var(--border); font-size:0.86rem; }
 .result-key { color:var(--muted); }
 .result-val { font-family:'Space Mono',monospace; font-weight:700; color:var(--text); }
-.result-val.gold { color:var(--gold); }
+.result-val.purple { color:var(--purple); }
 .result-val.ok { color:#5cb85c; }
 .result-val.warn { color:#e0a93d; }
 .result-val.danger { color:#E03D2F; }
@@ -42,14 +42,14 @@ input[type="number"] { font-family:'Space Mono',monospace; }
   font-family:'Space Mono',monospace; font-size:0.8rem; color:var(--muted);
   text-align:center;
 }
-.size-chip:hover { border-color:var(--gold); color:var(--gold); background:var(--gold-dim2); }
+.size-chip:hover { border-color:var(--purple); color:var(--purple); background:var(--purple-dim2); }
 .size-chip .chip-label { font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--subtle); display:block; margin-top:0.2rem; font-family:'DM Sans',sans-serif; }
 
 /* HOW TO READ */
 .how-section { margin-top:3rem; padding-top:3rem; border-top:1px solid var(--border); }
 .how-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:2rem; }
 .how-card { background:var(--card); border:1px solid var(--border); border-radius:4px; padding:1.5rem; }
-.how-num { font-family:'Bebas Neue',sans-serif; font-size:2.5rem; color:var(--gold); opacity:0.4; line-height:1; margin-bottom:0.5rem; }
+.how-num { font-family:'Bebas Neue',sans-serif; font-size:2.5rem; color:var(--purple); opacity:0.4; line-height:1; margin-bottom:0.5rem; }
 .how-title { font-size:0.88rem; font-weight:700; margin-bottom:0.4rem; }
 .how-desc { font-size:0.8rem; color:var(--muted); line-height:1.65; }
 
@@ -73,7 +73,7 @@ input[type="number"] { font-family:'Space Mono',monospace; }
     <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Tyre Calculator</div>
     <div class="section-tag">Smart Tool</div>
     <h1 class="page-title">TYRE SIZE<em>CALCULATOR</em></h1>
-    <div class="gold-line"></div>
+    <div class="purple-line"></div>
     <p class="page-sub">Check compatibility before you upgrade. Instant analysis of diameter difference, speedometer deviation, and fitment verdict.</p>
   </div>
 </div>
@@ -121,21 +121,21 @@ input[type="number"] { font-family:'Space Mono',monospace; }
       <div class="tyre-vis">
         <svg id="tyreSVG" width="180" height="180" viewBox="0 0 180 180">
           <circle cx="90" cy="90" r="82" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2"/>
-          <circle id="stockCircle" cx="90" cy="90" r="65" fill="none" stroke="rgba(201,168,76,0.35)" stroke-width="3" stroke-dasharray="6,3"/>
-          <circle id="newCircle" cx="90" cy="90" r="76" fill="none" stroke="rgba(201,168,76,0.9)" stroke-width="4"/>
+          <circle id="stockCircle" cx="90" cy="90" r="65" fill="none" stroke="rgba(157,78,221,0.35)" stroke-width="3" stroke-dasharray="6,3"/>
+          <circle id="newCircle" cx="90" cy="90" r="76" fill="none" stroke="rgba(157,78,221,0.9)" stroke-width="4"/>
           <circle cx="90" cy="90" r="26" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
-          <text x="90" y="94" text-anchor="middle" font-family="Bebas Neue" font-size="10" fill="rgba(201,168,76,0.6)" letter-spacing="1">RIM</text>
+          <text x="90" y="94" text-anchor="middle" font-family="Bebas Neue" font-size="10" fill="rgba(157,78,221,0.6)" letter-spacing="1">RIM</text>
         </svg>
         <div class="tyre-legend">
-          <div class="legend-item"><div class="legend-dot" style="background:rgba(201,168,76,0.4);border:1px dashed rgba(201,168,76,0.5);"></div>Stock</div>
-          <div class="legend-item"><div class="legend-dot" style="background:var(--gold);"></div>New</div>
+          <div class="legend-item"><div class="legend-dot" style="background:rgba(157,78,221,0.4);border:1px dashed rgba(157,78,221,0.5);"></div>Stock</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--purple);"></div>New</div>
         </div>
       </div>
 
       <div class="result-row"><span class="result-key">Stock Size</span><span class="result-val" id="r_s_size">—</span></div>
-      <div class="result-row"><span class="result-key">New Size</span><span class="result-val gold" id="r_n_size">—</span></div>
+      <div class="result-row"><span class="result-key">New Size</span><span class="result-val purple" id="r_n_size">—</span></div>
       <div class="result-row"><span class="result-key">Stock Overall Diameter</span><span class="result-val" id="r_s_dia">—</span></div>
-      <div class="result-row"><span class="result-key">New Overall Diameter</span><span class="result-val gold" id="r_n_dia">—</span></div>
+      <div class="result-row"><span class="result-key">New Overall Diameter</span><span class="result-val purple" id="r_n_dia">—</span></div>
       <div class="result-row"><span class="result-key">Diameter Difference</span><span class="result-val" id="r_diff">—</span></div>
       <div class="result-row"><span class="result-key">Sidewall Height (Stock)</span><span class="result-val" id="r_s_sw">—</span></div>
       <div class="result-row"><span class="result-key">Sidewall Height (New)</span><span class="result-val" id="r_n_sw">—</span></div>
@@ -155,7 +155,7 @@ input[type="number"] { font-family:'Space Mono',monospace; }
   <div class="how-section reveal">
     <div class="section-tag">Guide</div>
     <h2 class="sec-title">HOW TO READ<br>YOUR TYRE SIZE</h2>
-    <div class="gold-line"></div>
+    <div class="purple-line"></div>
     <div class="how-grid">
       <div class="how-card">
         <div class="how-num">205</div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Services — Limbo Automotive</title>
+<title>Services — Limbo Performance</title>
 <link rel="stylesheet" href="shared.css"/>
 <style>
 .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1px; background: var(--border); margin-bottom: 5rem; }
@@ -11,19 +11,19 @@
   background: var(--card); padding: 2.5rem; position: relative; overflow: hidden;
   transition: background 0.25s;
 }
-.service-card::before { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--gold); transition:width 0.4s cubic-bezier(0.25,1,0.5,1); }
+.service-card::before { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--purple); transition:width 0.4s cubic-bezier(0.25,1,0.5,1); }
 .service-card:hover { background: #1b1b1b; }
 .service-card:hover::before { width:100%; }
 .svc-badge { position:absolute; top:1.5rem; right:1.5rem; }
-.svc-icon { width:54px; height:54px; background:var(--gold-dim); border:1px solid rgba(201,168,76,0.25); border-radius:4px; display:flex; align-items:center; justify-content:center; margin-bottom:1.75rem; font-size:1.6rem; }
+.svc-icon { width:54px; height:54px; background:var(--purple-dim); border:1px solid rgba(157,78,221,0.25); border-radius:4px; display:flex; align-items:center; justify-content:center; margin-bottom:1.75rem; font-size:1.6rem; }
 .svc-name { font-family:'Bebas Neue',sans-serif; font-size:1.75rem; letter-spacing:0.06em; color:var(--text); margin-bottom:0.75rem; }
 .svc-desc { font-size:0.88rem; color:var(--muted); line-height:1.75; margin-bottom:1.5rem; }
 .svc-features { list-style:none; }
 .svc-features li { font-size:0.82rem; color:var(--muted); padding:0.4rem 0; border-top:1px solid var(--border); display:flex; align-items:center; gap:0.7rem; }
-.svc-features li::before { content:'→'; color:var(--gold); font-size:0.7rem; flex-shrink:0; }
+.svc-features li::before { content:'→'; color:var(--purple); font-size:0.7rem; flex-shrink:0; }
 .svc-price { margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
 .price-from { font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--subtle); }
-.price-val { font-family:'Space Mono',monospace; font-size:1.1rem; font-weight:700; color:var(--gold); }
+.price-val { font-family:'Space Mono',monospace; font-size:1.1rem; font-weight:700; color:var(--purple); }
 
 /* PROCESS */
 .process-section { padding: 5rem 0; border-top: 1px solid var(--border); }
@@ -35,9 +35,9 @@
   background:var(--card); border:1px solid var(--border-hover);
   display:flex; align-items:center; justify-content:center;
   margin:0 auto 1.25rem; font-family:'Bebas Neue',sans-serif;
-  font-size:1.3rem; color:var(--gold); transition:all 0.25s;
+  font-size:1.3rem; color:var(--purple); transition:all 0.25s;
 }
-.process-step:hover .step-circle { background:var(--gold-dim); border-color:var(--gold); }
+.process-step:hover .step-circle { background:var(--purple-dim); border-color:var(--purple); }
 .step-title { font-size:0.82rem; font-weight:700; letter-spacing:0.06em; margin-bottom:0.3rem; }
 .step-desc { font-size:0.73rem; color:var(--muted); line-height:1.5; }
 
@@ -50,7 +50,7 @@
 }
 .faq-item:hover { border-color:var(--border-hover); }
 .faq-q { font-size:0.9rem; font-weight:600; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
-.faq-q span { color:var(--gold); font-size:1rem; flex-shrink:0; transition:transform 0.25s; }
+.faq-q span { color:var(--purple); font-size:1rem; flex-shrink:0; transition:transform 0.25s; }
 .faq-a { font-size:0.83rem; color:var(--muted); line-height:1.7; margin-top:0.85rem; display:none; }
 .faq-item.open .faq-a { display:block; }
 .faq-item.open .faq-q span { transform:rotate(45deg); }
@@ -71,7 +71,7 @@
     <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Services</div>
     <div class="section-tag">What We Offer</div>
     <h1 class="page-title">OUR<em>SERVICES</em></h1>
-    <div class="gold-line"></div>
+    <div class="purple-line"></div>
     <p class="page-sub">From full custom paint builds to precision tyre fitment — six premium services for cars and bikes, delivered with obsessive attention to detail.</p>
   </div>
 </div>
@@ -178,7 +178,7 @@
   <div class="process-section reveal">
     <div class="section-tag">How It Works</div>
     <h2 class="sec-title">OUR PROCESS</h2>
-    <div class="gold-line"></div>
+    <div class="purple-line"></div>
     <div class="process-steps">
       <div class="process-step"><div class="step-circle">01</div><div class="step-title">Enquiry</div><div class="step-desc">Book online or call — we collect your requirements and vehicle details.</div></div>
       <div class="process-step"><div class="step-circle">02</div><div class="step-title">Inspection</div><div class="step-desc">Vehicle arrives. We document its condition with photos before any work.</div></div>
@@ -192,7 +192,7 @@
   <div class="faq-section reveal">
     <div class="section-tag">Common Questions</div>
     <h2 class="sec-title">FAQ</h2>
-    <div class="gold-line"></div>
+    <div class="purple-line"></div>
     <div class="faq-grid" id="faqGrid">
       <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">How long does a full paint job take? <span>+</span></div><div class="faq-a">A full body respray typically takes 5–10 working days depending on the vehicle size, prep required, and number of coats. We'll give you a precise timeline at the inspection stage.</div></div>
       <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Do you offer pickup and drop for the vehicle? <span>+</span></div><div class="faq-a">Yes, we offer doorstep pickup and delivery within Bengaluru for an additional charge. Contact us to arrange this when booking.</div></div>
