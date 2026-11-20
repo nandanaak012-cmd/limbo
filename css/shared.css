@@ -16,6 +16,10 @@
   --text: #F0EDE6;
   --muted: #888880;
   --subtle: #444440;
+  /* Purple accent — used across all pages */
+  --purple: #9d4edd;
+  --purple-dim: rgba(157, 78, 221, 0.12);
+  --purple-dim2: rgba(157, 78, 221, 0.08);
 }
 
 *,
@@ -247,6 +251,14 @@ h1.page-title em {
   width: 50px;
   height: 2px;
   background: var(--gold);
+  margin: 1.25rem 0;
+}
+
+/* Alias for pages using purple accent line */
+.purple-line {
+  width: 50px;
+  height: 2px;
+  background: var(--purple);
   margin: 1.25rem 0;
 }
 

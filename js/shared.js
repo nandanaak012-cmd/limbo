@@ -11,9 +11,26 @@
     { href: 'book.html',     label: 'Book Now', cta: true },
   ];
 
-  // Logo — uses absolute path so it works from any page
-  const LOGO_HTML = `<a href="/limbo/index.html" class="nav-logo">
-    <img src="/limbo/limbo1%20(1).png" alt="Limbo Performance" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"/>
+  // Detect base path: works both locally (file://) and on GitHub Pages (/limbo/)
+  function getBasePath() {
+    const loc = window.location;
+    if (loc.protocol === 'file:') {
+      // Local file: derive path from the current file's directory
+      const parts = loc.pathname.split('/');
+      parts.pop(); // remove filename
+      return parts.join('/') + '/';
+    }
+    // Web server: find the folder containing index.html
+    const path = loc.pathname;
+    const lastSlash = path.lastIndexOf('/');
+    return loc.origin + path.substring(0, lastSlash + 1);
+  }
+
+  const BASE = getBasePath();
+
+  // Logo — uses dynamic base path so it works locally and on GitHub Pages
+  const LOGO_HTML = `<a href="${BASE}index.html" class="nav-logo">
+    <img src="${BASE}limbo1 (1).png" alt="Limbo Performance" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"/>
     <span class="nav-logo-text" style="display:none">LIMBO <span>PERFORMANCE</span></span>
   </a>`;
 
@@ -24,7 +41,7 @@
       ${LOGO_HTML}
       <ul class="nav-links" id="navLinks">
         ${navLinks.map(l => `
-          <li><a href="${l.href}"
+          <li><a href="${BASE}${l.href}"
             class="${l.cta ? 'nav-cta' : ''}${currentPage === l.href ? ' active-link' : ''}"
           >${l.label}</a></li>
         `).join('')}
@@ -40,7 +57,7 @@
     if (!el) return;
     el.innerHTML = `
       <button class="close-btn" onclick="toggleMobileNav()">✕</button>
-      ${navLinks.map(l => `<a href="${l.href}" onclick="toggleMobileNav()">${l.label}</a>`).join('')}
+      ${navLinks.map(l => `<a href="${BASE}${l.href}" onclick="toggleMobileNav()">${l.label}</a>`).join('')}
     `;
   }
 
@@ -56,21 +73,21 @@
         <div class="footer-col">
           <h4>Services</h4>
           <ul>
-            <li><a href="services.html">Custom Painting</a></li>
-            <li><a href="services.html">Vinyl Wrapping</a></li>
-            <li><a href="services.html">Accessories</a></li>
-            <li><a href="services.html">Tyre Upsizing</a></li>
-            <li><a href="services.html">Detailing</a></li>
-            <li><a href="services.html">Bike Customization</a></li>
+            <li><a href="${BASE}services.html">Custom Painting</a></li>
+            <li><a href="${BASE}services.html">Vinyl Wrapping</a></li>
+            <li><a href="${BASE}services.html">Accessories</a></li>
+            <li><a href="${BASE}services.html">Tyre Upsizing</a></li>
+            <li><a href="${BASE}services.html">Detailing</a></li>
+            <li><a href="${BASE}services.html">Bike Customization</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="gallery.html">Portfolio</a></li>
-            <li><a href="tyre-calc.html">Tyre Calculator</a></li>
-            <li><a href="book.html">Book a Service</a></li>
-            <li><a href="enquire.html">Contact Us</a></li>
+            <li><a href="${BASE}gallery.html">Portfolio</a></li>
+            <li><a href="${BASE}tyre-calc.html">Tyre Calculator</a></li>
+            <li><a href="${BASE}book.html">Book a Service</a></li>
+            <li><a href="${BASE}enquire.html">Contact Us</a></li>
           </ul>
         </div>
         <div class="footer-col">
